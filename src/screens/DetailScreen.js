@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Image, Linking, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import PhotoViewer from '../PhotoViewer';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, radius, space, type } from '../theme';
 import { Badge, Button } from '../components';
@@ -50,6 +51,7 @@ export default function DetailScreen({ recall, match, onBack, onHaveIt, onNotMin
   const badge = badgeFor(recall);
   const products = recall.products.length ? recall.products : [{ name: recall.title, batchCodes: [] }];
   const [photo, setPhoto] = usePhoto(recall);
+  const [viewing, setViewing] = useState(false);
 
   const share = () => {
     Share.share({ message: `${recall.title}\n\nCheck if you have this: ${recall.sourceUrl}\n\nShared from Heads Up Home, UK recall alerts.` }).catch(() => {});
@@ -76,14 +78,31 @@ export default function DetailScreen({ recall, match, onBack, onHaveIt, onNotMin
 
         {photo ? (
           <View style={styles.photoBox}>
-            <Image
-              source={{ uri: photo.uri }}
-              style={styles.photo}
-              resizeMode="contain"
-              onError={() => setPhoto(null)}
-              accessibilityLabel={`Photo of ${recall.title}`}
-            />
+            <Pressable
+              onPress={() => setViewing(true)}
+              accessibilityRole="imagebutton"
+              accessibilityLabel={`Photo of ${recall.title}. Tap to see it full screen and zoom in.`}
+              style={({ pressed }) => pressed && { opacity: 0.85 }}
+            >
+              <Image
+                source={{ uri: photo.uri }}
+                style={styles.photo}
+                resizeMode="contain"
+                onError={() => setPhoto(null)}
+              />
+              <View style={styles.enlarge} pointerEvents="none">
+                <Ionicons name="expand-outline" size={16} color="#FFFFFF" />
+                <Text style={styles.enlargeText}>Tap to enlarge</Text>
+              </View>
+            </Pressable>
             <Text style={styles.photoCredit}>{photo.credit}</Text>
+            <PhotoViewer
+              uri={photo.uri}
+              visible={viewing}
+              onClose={() => setViewing(false)}
+              label={`Photo of ${recall.title}`}
+              credit={photo.credit}
+            />
           </View>
         ) : null}
 
@@ -188,6 +207,11 @@ const styles = StyleSheet.create({
   photoBox: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.line, padding: space.md, gap: space.sm },
   photo: { width: '100%', height: 220, borderRadius: radius.sm, backgroundColor: '#FFFFFF' },
   photoCredit: { fontSize: 12, color: colors.muted },
+  enlarge: {
+    position: 'absolute', right: 8, bottom: 8, flexDirection: 'row', alignItems: 'center', gap: 6,
+    paddingVertical: 6, paddingHorizontal: 10, borderRadius: 999, backgroundColor: 'rgba(17,24,39,0.72)',
+  },
+  enlargeText: { fontSize: 12, fontWeight: '600', color: '#FFFFFF' },
   photosLink: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, paddingHorizontal: 14, borderRadius: radius.md, borderWidth: 1, borderColor: colors.lineStrong, backgroundColor: colors.surface },
   photosLinkText: { flex: 1, fontSize: 15, fontWeight: '600', color: colors.ink },
   matchNote: { flexDirection: 'row', gap: 10, backgroundColor: colors.accentSoft, borderRadius: radius.md, padding: 14 },

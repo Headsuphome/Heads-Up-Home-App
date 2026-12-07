@@ -371,8 +371,14 @@ export function relevance(recall, prefs, matchedIds) {
  * Filters recalls for a feed. `filter` is 'for-you', 'all', 'eu' or a category key.
  * EU warnings appear only under 'eu', or in 'for-you' when they match the person's cupboard.
  */
+/** "Products" on the home screen: every recall that isn't food or a medicine. */
+export function isProductRecall(recall) {
+  return !recall.categories.includes('food-drink') && !recall.categories.includes('medicines');
+}
+
 export function filterRecalls(recalls, filter, prefs, matchedIds) {
   if (filter === 'eu') return recalls.filter((r) => !isUkRecall(r));
+  if (filter === 'products') return recalls.filter((r) => isUkRecall(r) && isProductRecall(r));
   if (filter === 'all') return recalls.filter(isUkRecall);
   if (filter === 'for-you') {
     const hasPrefs = prefs.categories.length || prefs.allergens.length || (matchedIds && matchedIds.size);

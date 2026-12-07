@@ -224,3 +224,15 @@ test('a code is accepted only after it reads the same for most of a second', () 
   assert.equal(done.state, 'confirmed');
   assert.equal(done.code, '5000112637922');
 });
+
+test('"Products" on the home screen means every UK recall that is not food or a medicine', async () => {
+  const { filterRecalls, isProductRecall } = await import('../src/logic.js');
+  const medicine = { ...charger, id: 'mhra:1', source: 'mhra', categories: ['medicines'] };
+  const euToy = { ...charger, id: 'eu:SR-9', source: 'eu', categories: ['toys'] };
+  const all = [oat, cookies, charger, medicine, euToy];
+  assert.equal(isProductRecall(charger), true);
+  assert.equal(isProductRecall(oat), false);
+  assert.equal(isProductRecall(medicine), false);
+  assert.deepEqual(filterRecalls(all, 'products', prefs({}), new Set()).map((r) => r.id), all.filter((r) => r.source !== 'eu' && isProductRecall(r)).map((r) => r.id));
+  assert.ok(!filterRecalls(all, 'products', prefs({}), new Set()).some((r) => r.source === 'eu'), 'EU warnings stay in their own filter');
+});
