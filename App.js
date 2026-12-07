@@ -10,7 +10,8 @@ import { colors } from './src/theme';
 import { fetchEuWarnings, fetchRecall, fetchRecalls } from './src/api';
 import { cupboardMatches } from './src/logic';
 import { newId, usePrefs } from './src/storage';
-import { FREE_CUPBOARD_LIMIT, canAddToCupboard } from './src/plans';
+import { FREE_CUPBOARD_LIMIT, canAddToCupboard, planChangesFromPlay } from './src/plans';
+import { canBuy, checkPremium, watchPurchases } from './src/billing';
 import HomeScreen from './src/screens/HomeScreen';
 import BrowseScreen from './src/screens/BrowseScreen';
 import CupboardScreen from './src/screens/CupboardScreen';
@@ -73,6 +74,22 @@ function Main() {
     const timer = setTimeout(() => { syncToAccount(prefs).catch(() => {}); }, 1500);
     return () => clearTimeout(timer);
   }, [prefs, ready, account.status]);
+
+  // Paid Premium comes from Google Play: check when the app opens (and at most hourly when
+  // it comes back to the front), and switch it on the moment a purchase goes through.
+  useEffect(() => {
+    if (!ready || !canBuy()) return undefined;
+    let last = 0;
+    const check = () => {
+      if (Date.now() - last < 60 * 60 * 1000) return;
+      last = Date.now();
+      checkPremium().then((s) => update((p) => planChangesFromPlay(p, s))).catch(() => {});
+    };
+    check();
+    const stop = watchPurchases((s) => { if (s.active) update((p) => planChangesFromPlay(p, s)); });
+    const sub = AppState.addEventListener('change', (state) => { if (state === 'active') check(); });
+    return () => { stop(); sub.remove(); };
+  }, [ready, update]);
 
   /** Creates the private account and turns on notifications. Never throws. */
   const enableAlerts = useCallback(async () => {

@@ -13,7 +13,9 @@ export const DEFAULT_PREFS = {
   timing: 'instant',
   cupboard: [],
   onboarded: false,
-  plan: 'free',        // 'free' | 'premium' | 'trade' once payments are connected
+  plan: 'free',        // 'free' | 'premium' (paid through Google Play) | 'trade'
+  premiumSince: null,  // when paid Premium started on this phone
+  premiumCheckedAt: null, // when Google Play last confirmed the subscription
   trialUsed: false,
   trialEndsAt: null,
   joinedAt: null,      // when this person finished the welcome screens (for "Your Heads Up Home" stats)
