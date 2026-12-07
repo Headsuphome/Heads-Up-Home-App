@@ -17,6 +17,7 @@ SITE = "https://headsuphome.co.uk"
 CONTROLLER = "Connor J Cronin"
 # Registration with the Information Commissioner's Office (data protection fee paid November 2026).
 ICO_NUMBER = "ZC292698"
+PLAY_URL = "https://play.google.com/store/apps/details?id=uk.co.headsuphome.app"
 TERMS_UPDATED = "8 November 2026"
 
 LOGO = """<svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
@@ -125,8 +126,11 @@ table.data td:first-child { font-weight: 600; width: 34%; }
 @media (min-width: 860px) { .hero { grid-template-columns: 1.05fr 1fr; padding-top: 5rem; } }
 .hero h1 { font: 700 clamp(2.4rem, 6.4vw, 4rem)/1.04 var(--serif); letter-spacing: -0.02em; margin: 0 0 1.25rem; max-width: 14ch; }
 .hero .lead { font-size: 1.25rem; max-width: 34rem; margin-bottom: 1.5rem; }
-.soon { display: inline-flex; align-items: center; gap: 0.6rem; font: 600 1rem/1.3 var(--sans); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 0.6rem 1rem 0.6rem 0.75rem; }
-.soon svg { width: 1.25rem; height: 1.25rem; flex: none; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.get span { font: 500 0.9375rem/1.3 var(--sans); opacity: 0.8; }
+.store { display: inline-flex; align-items: center; min-height: 48px; font: 700 1.0625rem/1.2 var(--sans); background: var(--ink); color: #fff; text-decoration: none; padding: 0.875rem 1.375rem; border-radius: 12px; }
+.store::after { content: "→"; margin-left: 0.6rem; }
+.store:hover, .store:focus-visible { background: #1d3150; }
 .example { position: relative; max-width: 30rem; width: 100%; justify-self: center; padding-bottom: 2.5rem; margin: 0; }
 .example .notice > .body { padding-bottom: 5rem; }
 .example .tag { font: 500 0.8125rem/1 var(--sans); color: var(--ink); opacity: 0.75; }
@@ -203,7 +207,7 @@ def page(*, path, title, description, current, body):
 </main>
 <footer class="foot">
   <div class="bar">
-    <div class="links"><a href="/">Home</a><a href="/support.html">Help and support</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of service</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+    <div class="links"><a href="/">Home</a><a href="/support.html">Help and support</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of service</a><a href="{PLAY_URL}" rel="noopener">Get the app</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
     <p>Heads Up Home is an independent app. It isn't run by, or connected to, the government, the Food Standards Agency, Food Standards Scotland, the Office for Product Safety and Standards, the MHRA, the Veterinary Medicines Directorate, the Health and Safety Executive or the European Commission. UK recall information comes from their public notices and contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. EU warnings come from the European Commission's Safety Gate open data.</p>
     <p>&copy; 2026 Heads Up Home</p>
   </div>
@@ -250,7 +254,7 @@ HOME = f"""
   <div>
     <h1 id="hero-title">Know when something in your home is recalled</h1>
     <p class="lead">Heads Up Home collects UK recalls for food, products, medicines and pet items from official sources every hour, and tells you when one matches the allergies in your household, the things you care about, or something in your cupboard.</p>
-    <p class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FB923C"/><path d="M12 6.5v6.2M12 16.6v.4" stroke="#0E1A2B" stroke-width="2.6" stroke-linecap="round"/></svg>Coming soon to Google Play</p>
+    <p class="get"><a class="store" href="{PLAY_URL}" rel="noopener">Get it on Google Play</a><span>Free for Android phones</span></p>
   </div>
   <figure class="example" aria-label="An example of what Heads Up Home shows you">
     <div class="notice">
