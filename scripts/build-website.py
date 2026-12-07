@@ -20,6 +20,35 @@ ICO_NUMBER = "ZC292698"
 PLAY_URL = "https://play.google.com/store/apps/details?id=uk.co.headsuphome.app"
 TERMS_UPDATED = "8 November 2026"
 
+# Switch to True (and update the dates above) on the day Premium goes on sale in Google Play.
+PREMIUM_ON_SALE = False
+PREMIUM_PRICE = "£1.99 a month or £14.99 a year"
+MANAGE_STEPS = "Play Store, then your profile picture, then <strong>Payments and subscriptions</strong>, then <strong>Subscriptions</strong>"
+if PREMIUM_ON_SALE:
+    PRIVACY_PAYMENTS = ("Payment details. Premium is paid for through Google Play, so Google takes the payment and we never see "
+                        "your card details or your Google account. The app asks Google Play, on your phone, whether you have Premium, "
+                        "and that answer stays on your phone.")
+    FAQ_PREMIUM_ADDS = ("An unlimited cupboard now, with household sharing, recall history, receipt scanning and a second-hand checker "
+                        "on the way. They're added to Premium at no extra cost as they're ready.")
+    FAQ_PRICE = (f"<h3>How much is Premium?</h3>\n  <p>{PREMIUM_PRICE}, paid through Google Play. The app shows the exact price "
+                 "before you confirm. Changed phone? Sign in to Google Play with the same account, then tap "
+                 "<strong>Restore your purchase</strong> on the Premium page.</p>\n  ")
+    FAQ_MANAGE = f"To change or cancel a subscription, go to Google Play ({MANAGE_STEPS})."
+    TERMS_INCLUDES = ("At the moment it's an unlimited cupboard. Features marked \"Coming soon\" are added at no extra cost "
+                      "when they're ready.")
+    TERMS_BUYING = ("<strong>You buy Premium in the app through Google Play</strong>, monthly or yearly (or through the App Store on an "
+                    "iPhone, once that's available). The price, how often you pay and the renewal terms are shown before you confirm. "
+                    "If the price ever changes, Google Play tells you before it applies, and you can cancel.")
+else:
+    PRIVACY_PAYMENTS = ("Payment details. Paid plans aren't on sale yet. When they are, payments will be handled by Google Play or the "
+                        "App Store, and we'll never see your card details.")
+    FAQ_PREMIUM_ADDS = "An unlimited cupboard now, with receipt scanning and family sharing on the way."
+    FAQ_PRICE = ""
+    FAQ_MANAGE = f"Paid plans aren't on sale yet. When they are, you'll manage or cancel your subscription in Google Play ({MANAGE_STEPS})."
+    TERMS_INCLUDES = "At the moment it's an unlimited cupboard."
+    TERMS_BUYING = ("<strong>Paid plans aren't on sale yet.</strong> When they are, you'll buy them through Google Play (or the App Store "
+                    "on an iPhone). The price, how often you pay and the renewal terms are shown before you buy.")
+
 LOGO = """<svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
   <rect width="100" height="100" rx="22" fill="#0E1A2B"/>
   <path d="M50 17 84 47H75V82H25V47H16Z" fill="#FB923C" stroke="#FB923C" stroke-width="7" stroke-linejoin="round"/>
@@ -397,7 +426,7 @@ PRIVACY = f"""
     <li>Your name, email address, phone number or postal address.</li>
     <li>Your location, contacts or photos.</li>
     <li>Advertising IDs or analytics. The app has no adverts and no tracking.</li>
-    <li>Payment details. Paid plans aren't on sale yet. When they are, payments will be handled by Google Play or the App Store, and we'll never see your card details.</li>
+    <li>{PRIVACY_PAYMENTS}</li>
   </ul>
 
   <h2 id="allergies">3. Allergy information</h2>
@@ -559,9 +588,9 @@ SUPPORT = f"""
   <h3>What's free?</h3>
   <p>Every recall, every safety alert, barcode scanning and a cupboard of up to 10 items. Safety alerts will always be free.</p>
   <h3>What does Premium add?</h3>
-  <p>An unlimited cupboard now, with receipt scanning and family sharing on the way.</p>
-  <h3>How does the free trial work?</h3>
-  <p>The 14-day trial doesn't need any payment details. When it ends, you go back to the free plan and keep your cupboard. Paid plans aren't on sale yet. When they are, you'll manage or cancel your subscription in Google Play (Play Store, then your profile picture, then <strong>Payments and subscriptions</strong>, then <strong>Subscriptions</strong>).</p>
+  <p>{FAQ_PREMIUM_ADDS}</p>
+  {FAQ_PRICE}<h3>How does the free trial work?</h3>
+  <p>The 14-day trial doesn't need any payment details. When it ends, you go back to the free plan and keep your cupboard. {FAQ_MANAGE}</p>
 
   <h2 id="data">Your data and privacy</h2>
   <p>We collect as little as we can: no name, no email, no location and no tracking. Our <a href="/privacy.html">privacy policy</a> explains exactly what we hold and why.</p>
@@ -635,9 +664,9 @@ TERMS = f"""
 
   <h2 id="premium">5. Premium and the free trial</h2>
   <ul>
-    <li><strong>What Premium includes</strong> is described in the app before you buy. At the moment it's an unlimited cupboard.</li>
+    <li><strong>What Premium includes</strong> is described in the app before you buy. {TERMS_INCLUDES}</li>
     <li><strong>The free trial</strong> lasts 14 days and doesn't need any payment details. When it ends, you go back to the free plan.</li>
-    <li><strong>Paid plans aren't on sale yet.</strong> When they are, you'll buy them through Google Play (or the App Store on an iPhone). The price, how often you pay and the renewal terms are shown before you buy.</li>
+    <li>{TERMS_BUYING}</li>
     <li><strong>Subscriptions renew automatically</strong> until you cancel. You can cancel at any time in Google Play: Play Store, then your profile picture, then <strong>Payments and subscriptions</strong>, then <strong>Subscriptions</strong>. You keep Premium until the end of the period you've paid for.</li>
     <li><strong>Payments and refunds</strong> are handled by Google (or Apple) under their own terms. We never see your card details. If something goes wrong with a payment, email us as well and we'll help.</li>
   </ul>
