@@ -1,0 +1,4 @@
+status: success
+commit: f9518a97b2fe8eb117f61056e77c3be638a01d2a
+trigger: refs/heads/play-build
+finished: 2026-12-07T16:42:48Z
