@@ -22,7 +22,8 @@ TERMS_UPDATED = "8 November 2026"
 
 # Switch to True (and update the dates above) on the day Premium goes on sale in Google Play.
 PREMIUM_ON_SALE = False
-# Switch to True (and update the dates above) when app 1.3.0, with receipt scanning, is out.
+# Switch to True (and update the dates above) when the app with receipt scanning and the recall
+# history (1.4.0) is out.
 RECEIPTS_LIVE = False
 PREMIUM_PRICE = "£1.99 a month or £14.99 a year"
 MANAGE_STEPS = "Play Store, then your profile picture, then <strong>Payments and subscriptions</strong>, then <strong>Subscriptions</strong>"
@@ -30,14 +31,14 @@ if PREMIUM_ON_SALE:
     PRIVACY_PAYMENTS = ("Payment details. Premium is paid for through Google Play, so Google takes the payment and we never see "
                         "your card details or your Google account. The app asks Google Play, on your phone, whether you have Premium, "
                         "and that answer stays on your phone.")
-    FAQ_PREMIUM_ADDS = ("An unlimited cupboard now, with household sharing, recall history, receipt scanning and a second-hand checker "
-                        "on the way. They're added to Premium at no extra cost as they're ready.")
+    FAQ_PREMIUM_ADDS = ("An unlimited cupboard, receipt scanning, and a recall history with step-by-step refund help. Household "
+                        "sharing and a second-hand checker are on the way, and are added to Premium at no extra cost when they're ready.")
     FAQ_PRICE = (f"<h3>How much is Premium?</h3>\n  <p>{PREMIUM_PRICE}, paid through Google Play. The app shows the exact price "
                  "before you confirm. Changed phone? Sign in to Google Play with the same account, then tap "
                  "<strong>Restore your purchase</strong> on the Premium page.</p>\n  ")
     FAQ_MANAGE = f"To change or cancel a subscription, go to Google Play ({MANAGE_STEPS})."
-    TERMS_INCLUDES = ("At the moment it's an unlimited cupboard. Features marked \"Coming soon\" are added at no extra cost "
-                      "when they're ready.")
+    TERMS_INCLUDES = ("At the moment it's an unlimited cupboard, receipt scanning and a recall history with refund help. Features "
+                      "marked \"Coming soon\" are added at no extra cost when they're ready.")
     TERMS_BUYING = ("<strong>You buy Premium in the app through Google Play</strong>, monthly or yearly (or through the App Store on an "
                     "iPhone, once that's available). The price, how often you pay and the renewal terms are shown before you confirm. "
                     "If the price ever changes, Google Play tells you before it applies, and you can cancel.")
@@ -65,11 +66,13 @@ if RECEIPTS_LIVE:
                    "<strong>Scan more of this receipt</strong> for the rest. Tills shorten names, so check each item reads like the "
                    "product before you add it: clear names match recalls better. The photo is read on your phone and deleted straight "
                    "after.</p>\n  ")
+    PRIVACY_HISTORY = ", the recalls you've said you have and how you sorted them (your recall history, which stays on your phone)"
 else:
     PRIVACY_CAMERA = ("If you choose to scan a barcode, the app uses your camera only to read it. Nothing is recorded or saved, and the "
                       "camera is never used at any other time.")
     PRIVACY_MLKIT_ROW = ""
     FAQ_RECEIPT = ""
+    PRIVACY_HISTORY = ""
 
 LOGO = """<svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
   <rect width="100" height="100" rx="22" fill="#0E1A2B"/>
@@ -417,7 +420,7 @@ PRIVACY = f"""
 
   <h2 id="what">2. What we collect and why</h2>
   <h3>On your phone</h3>
-  <p>Everything you choose in the app is saved on your phone: the categories you watch, the allergens in your household, the items in your cupboard, and whether you're on a free trial. If you never turn on alerts, this information stays on your phone and isn't sent to us.</p>
+  <p>Everything you choose in the app is saved on your phone: the categories you watch, the allergens in your household, the items in your cupboard{PRIVACY_HISTORY}, and whether you're on a free trial. If you never turn on alerts, this information stays on your phone and isn't sent to us.</p>
 
   <h3>If you turn on alerts</h3>
   <p>Alerts need to reach you while the app is closed, so when you turn them on the app creates a private account for you and copies the following to it:</p>

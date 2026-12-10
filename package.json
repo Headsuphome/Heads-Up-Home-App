@@ -7,7 +7,7 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "test": "node --test tests/logic.test.mjs tests/plans.test.mjs tests/receipt.test.mjs"
+    "test": "node --test tests/logic.test.mjs tests/plans.test.mjs tests/receipt.test.mjs tests/refund.test.mjs"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",

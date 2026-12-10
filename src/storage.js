@@ -19,6 +19,8 @@ export const DEFAULT_PREFS = {
   trialUsed: false,
   trialEndsAt: null,
   joinedAt: null,      // when this person finished the welcome screens (for "Your Heads Up Home" stats)
+  flagged: [],         // recalls the person said they have, still to sort out
+  history: [],         // recalls they've sorted, and how (kept on the phone only)
 };
 
 export function usePrefs() {

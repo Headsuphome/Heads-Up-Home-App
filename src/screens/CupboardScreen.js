@@ -5,8 +5,9 @@ import { colors, radius, space, type } from '../theme';
 import { Button, EmptyState, SectionLabel } from '../components';
 import { newId } from '../storage';
 import { FREE_CUPBOARD_LIMIT, canAddToCupboard, isPremium } from '../plans';
+import { historyTotals, pounds, sortFlag } from '../refund';
 
-export default function CupboardScreen({ prefs, update, matches, recallsById, openRecall, openPremium, openScan, openReceipt }) {
+export default function CupboardScreen({ prefs, update, matches, recallsById, openRecall, openPremium, openScan, openReceipt, openRefund, openHistory }) {
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState('');
   const [brand, setBrand] = useState('');
@@ -38,7 +39,10 @@ export default function CupboardScreen({ prefs, update, matches, recallsById, op
     ]);
   };
 
-  const doneWith = (recallId) => update((p) => ({ flagged: (p.flagged || []).filter((f) => f.recallId !== recallId) }));
+  // Free: Done just files it in the history. Premium: the refund helper asks how it was sorted.
+  const doneWith = (recallId) => update((p) => sortFlag(p, recallId, 'other'));
+  const totals = historyTotals(prefs.history);
+  const showHistory = premium || flagged.length > 0 || totals.sorted > 0;
 
   const receiptMessage = 'Receipt scanning is part of Premium. Snap a shopping receipt and add everything you bought in one go.';
 
@@ -100,18 +104,37 @@ export default function CupboardScreen({ prefs, update, matches, recallsById, op
               const recall = recallsById[f.recallId];
               return (
                 <View key={f.recallId} style={[styles.row, i > 0 && styles.rowDivider]}>
-                  <Pressable style={{ flex: 1 }} onPress={() => recall && openRecall(recall)} accessibilityRole="button">
+                  <Pressable style={{ flex: 1 }} onPress={() => (premium ? openRefund(f.recallId) : recall && openRecall(recall))} accessibilityRole="button">
                     <Text style={styles.rowTitle} numberOfLines={2}>{recall ? recall.title : f.title}</Text>
-                    <Text style={[styles.rowMeta, { color: colors.accentInk }]}>Follow the "What to do" advice</Text>
+                    <Text style={[styles.rowMeta, { color: colors.accentInk }]}>{premium ? 'Get refund help' : 'Follow the "What to do" advice'}</Text>
                   </Pressable>
-                  <Pressable onPress={() => doneWith(f.recallId)} style={styles.doneButton} accessibilityRole="button" accessibilityLabel="Mark as sorted">
-                    <Text style={styles.doneText}>Done</Text>
-                  </Pressable>
+                  {premium ? (
+                    <Pressable onPress={() => openRefund(f.recallId)} style={[styles.doneButton, styles.sortButton]} accessibilityRole="button" accessibilityLabel="Sort it out">
+                      <Text style={[styles.doneText, { color: '#FFFFFF' }]}>Sort it</Text>
+                    </Pressable>
+                  ) : (
+                    <Pressable onPress={() => doneWith(f.recallId)} style={styles.doneButton} accessibilityRole="button" accessibilityLabel="Mark as sorted">
+                      <Text style={styles.doneText}>Done</Text>
+                    </Pressable>
+                  )}
                 </View>
               );
             })}
           </View>
         </View>
+      ) : null}
+
+      {showHistory ? (
+        <Pressable onPress={openHistory} accessibilityRole="button" style={styles.historyRow}>
+          <View style={styles.historyIcon}><Ionicons name="time-outline" size={22} color={colors.accent} /></View>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={styles.rowTitle}>Recall history and refunds</Text>
+            <Text style={styles.rowMeta}>
+              {premium ? `${totals.sorted} sorted · ${pounds(totals.moneyBack)} back` : 'Step-by-step refund help with Premium'}
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+        </Pressable>
       ) : null}
 
       {needs.length ? (
@@ -188,4 +211,7 @@ const styles = StyleSheet.create({
   alertIcon: { width: 44, height: 44, borderRadius: 12, backgroundColor: colors.accentSoft, alignItems: 'center', justifyContent: 'center' },
   doneButton: { minHeight: 44, paddingHorizontal: 14, borderRadius: 10, borderWidth: 1, borderColor: colors.lineStrong, justifyContent: 'center' },
   doneText: { fontSize: 14, fontWeight: '600', color: colors.ink },
+  sortButton: { backgroundColor: colors.accent, borderColor: colors.accent },
+  historyRow: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.line, padding: 12 },
+  historyIcon: { width: 44, height: 44, borderRadius: 12, backgroundColor: colors.accentSoft, alignItems: 'center', justifyContent: 'center' },
 });

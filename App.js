@@ -10,7 +10,7 @@ import { colors } from './src/theme';
 import { fetchEuWarnings, fetchRecall, fetchRecalls } from './src/api';
 import { cupboardMatches } from './src/logic';
 import { newId, usePrefs } from './src/storage';
-import { FREE_CUPBOARD_LIMIT, canAddToCupboard, planChangesFromPlay } from './src/plans';
+import { FREE_CUPBOARD_LIMIT, canAddToCupboard, isPremium, planChangesFromPlay } from './src/plans';
 import { canBuy, checkPremium, watchPurchases } from './src/billing';
 import HomeScreen from './src/screens/HomeScreen';
 import BrowseScreen from './src/screens/BrowseScreen';
@@ -21,6 +21,9 @@ import OnboardingScreen from './src/screens/OnboardingScreen';
 import PremiumScreen from './src/screens/PremiumScreen';
 import ScanScreen from './src/screens/ScanScreen';
 import ReceiptScreen from './src/screens/ReceiptScreen';
+import RefundScreen from './src/screens/RefundScreen';
+import HistoryScreen from './src/screens/HistoryScreen';
+import { flagFor, reopenFlag, sortFlag } from './src/refund';
 import WhyScreen from './src/screens/WhyScreen';
 import { alertPermission, deleteAccount, enableNotifications, ensureAccount, getSession, isExpoGo, refreshAlertRegistration, sendTestAlert, syncToAccount } from './src/account';
 
@@ -41,6 +44,8 @@ function Main() {
   const [scan, setScan] = useState(null); // { mode } while the barcode scanner is open
   const [why, setWhy] = useState(false); // the "Why it matters" screen
   const [receipt, setReceipt] = useState(false); // the receipt scanner (Premium)
+  const [refundFor, setRefundFor] = useState(null); // recall id in the refund helper (Premium)
+  const [history, setHistory] = useState(false); // the recall history (Premium)
   const [recalls, setRecalls] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -148,13 +153,15 @@ function Main() {
       if (premium) { setPremium(null); return true; }
       if (scan) { setScan(null); return true; }
       if (receipt) { setReceipt(false); return true; }
+      if (refundFor) { setRefundFor(null); return true; }
+      if (history) { setHistory(false); return true; }
       if (why) { setWhy(false); return true; }
       if (open) { setOpen(null); return true; }
       if (tab !== 'home') { setTab('home'); return true; }
       return false;
     });
     return () => sub.remove();
-  }, [open, tab, premium, scan, why, receipt]);
+  }, [open, tab, premium, scan, why, receipt, refundFor, history]);
 
   const matches = useMemo(() => cupboardMatches(prefs.cupboard, recalls), [prefs.cupboard, recalls]);
   const recallsById = useMemo(() => Object.fromEntries(recalls.map((r) => [r.id, r])), [recalls]);
@@ -165,6 +172,13 @@ function Main() {
   const openScan = useCallback((mode) => setScan({ mode: mode === 'add' ? 'add' : 'check' }), []);
   const openWhy = useCallback(() => setWhy(true), []);
   const openReceipt = useCallback(() => setReceipt(true), []);
+  const refundMessage = 'The refund helper and recall history are part of Premium: clear steps for each recall, a ready-written message for the shop, and a record of the money you get back.';
+  const openRefund = useCallback((recallId) => {
+    if (isPremium(prefs)) setRefundFor(recallId); else openPremium(refundMessage);
+  }, [prefs, openPremium]);
+  const openHistory = useCallback(() => {
+    if (isPremium(prefs)) setHistory(true); else openPremium(refundMessage);
+  }, [prefs, openPremium]);
   const addFromReceipt = useCallback((items) => {
     const at = new Date().toISOString();
     update((p) => ({ cupboard: [...items.map((item) => ({ id: newId(), dismissed: [], addedAt: at, ...item })), ...p.cupboard] }));
@@ -180,7 +194,8 @@ function Main() {
     update((p) => {
       const flagged = p.flagged || [];
       if (flagged.some((f) => f.recallId === recall.id)) return {};
-      return { flagged: [{ recallId: recall.id, title: recall.title, at: new Date().toISOString() }, ...flagged] };
+      const m = matches.find((x) => x.recall.id === recall.id);
+      return { flagged: [flagFor(recall, m ? m.item.name : null), ...flagged] };
     });
     setOpen(null);
     setTab('cupboard');
@@ -195,7 +210,7 @@ function Main() {
     setOpen(null);
   };
 
-  const shared = { recalls, prefs, update, matches, recallsById, openRecall, goTo, account, onEnableAlerts: enableAlerts, onTestAlert: testAlert, onDeleteData: deleteMyData, openPremium, openScan, openWhy, openReceipt };
+  const shared = { recalls, prefs, update, matches, recallsById, openRecall, goTo, account, onEnableAlerts: enableAlerts, onTestAlert: testAlert, onDeleteData: deleteMyData, openPremium, openScan, openWhy, openReceipt, openRefund, openHistory };
 
   if (!ready) {
     return (
@@ -229,6 +244,27 @@ function Main() {
         onClose={() => setScan(null)}
       />
     );
+  } else if (refundFor && (prefs.flagged || []).some((f) => f.recallId === refundFor)) {
+    const flag = prefs.flagged.find((f) => f.recallId === refundFor);
+    screen = (
+      <RefundScreen
+        flag={flag}
+        recall={recallsById[refundFor] || null}
+        onBack={() => setRefundFor(null)}
+        openRecall={(r) => { setRefundFor(null); setHistory(false); setOpen(r); }}
+        onSorted={(id, outcome, amount) => { update((p) => sortFlag(p, id, outcome, amount)); setRefundFor(null); setHistory(true); }}
+      />
+    );
+  } else if (history) {
+    screen = (
+      <HistoryScreen
+        prefs={prefs}
+        recallsById={recallsById}
+        onBack={() => setHistory(false)}
+        openRefund={openRefund}
+        onReopen={(id) => update((p) => reopenFlag(p, id))}
+      />
+    );
   } else if (receipt) {
     screen = <ReceiptScreen cupboard={prefs.cupboard} onAddMany={addFromReceipt} onClose={() => setReceipt(false)} />;
   } else if (why) {
@@ -248,7 +284,7 @@ function Main() {
 
   // Full-screen pages (a recall, plans, scanner, "Why it matters") hide the tab bar, so keep
   // their bottom buttons clear of the phone's own navigation bar.
-  const showTabs = !open && !premium && !scan && !why && !receipt;
+  const showTabs = !open && !premium && !scan && !why && !receipt && !refundFor && !history;
 
   return (
     <View style={[styles.root, { paddingTop: insets.top, paddingBottom: showTabs ? 0 : insets.bottom }]}>
