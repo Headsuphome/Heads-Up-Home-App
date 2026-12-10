@@ -22,6 +22,8 @@ TERMS_UPDATED = "8 November 2026"
 
 # Switch to True (and update the dates above) on the day Premium goes on sale in Google Play.
 PREMIUM_ON_SALE = False
+# Switch to True (and update the dates above) when app 1.3.0, with receipt scanning, is out.
+RECEIPTS_LIVE = False
 PREMIUM_PRICE = "£1.99 a month or £14.99 a year"
 MANAGE_STEPS = "Play Store, then your profile picture, then <strong>Payments and subscriptions</strong>, then <strong>Subscriptions</strong>"
 if PREMIUM_ON_SALE:
@@ -48,6 +50,26 @@ else:
     TERMS_INCLUDES = "At the moment it's an unlimited cupboard."
     TERMS_BUYING = ("<strong>Paid plans aren't on sale yet.</strong> When they are, you'll buy them through Google Play (or the App Store "
                     "on an iPhone). The price, how often you pay and the renewal terms are shown before you buy.")
+
+if RECEIPTS_LIVE:
+    PRIVACY_CAMERA = ("If you choose to scan a barcode or snap a receipt, the app uses your camera only for that, and never at any other "
+                      "time. Barcodes are read straight from the camera and nothing is recorded. A receipt photo is read on your phone "
+                      "by Google's ML Kit text reader, which is built into the app, and the photo is deleted straight after. The photo "
+                      "and its text are never sent to us, to Google or to anyone else. Only the item names and brands you choose to add "
+                      "are saved, to your cupboard.")
+    PRIVACY_MLKIT_ROW = ("<tr><td>Google (ML Kit)</td><td>Reads receipt photos on your phone. The photo and its text stay on your phone. "
+                         "ML Kit sends Google technical information about how it's working, such as your phone's model, the app version "
+                         "and how quickly it read the receipt, to fix and improve it.</td></tr>\n      ")
+    FAQ_RECEIPT = ("<h3>How do I snap a receipt?</h3>\n  <p>With Premium, tap <strong>Snap a receipt</strong> in your cupboard. Lay the "
+                   "receipt flat in good light and fill the frame, then take a photo. For a long receipt, do the top first, then tap "
+                   "<strong>Scan more of this receipt</strong> for the rest. Tills shorten names, so check each item reads like the "
+                   "product before you add it: clear names match recalls better. The photo is read on your phone and deleted straight "
+                   "after.</p>\n  ")
+else:
+    PRIVACY_CAMERA = ("If you choose to scan a barcode, the app uses your camera only to read it. Nothing is recorded or saved, and the "
+                      "camera is never used at any other time.")
+    PRIVACY_MLKIT_ROW = ""
+    FAQ_RECEIPT = ""
 
 LOGO = """<svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
   <rect width="100" height="100" rx="22" fill="#0E1A2B"/>
@@ -419,7 +441,7 @@ PRIVACY = f"""
   <p>If you scan a barcode that none of the product databases know and type the product's name to add it to your cupboard, that barcode, name and brand are added to Heads Up Home's shared product list. Then the next person who scans it can see what it is. Nothing about you is added with it, and it isn't linked to your account. Please don't type personal information into product names.</p>
 
   <h3>Your camera</h3>
-  <p>If you choose to scan a barcode, the app uses your camera only to read it. Nothing is recorded or saved, and the camera is never used at any other time.</p>
+  <p>{PRIVACY_CAMERA}</p>
 
   <h3>What we don't collect</h3>
   <ul>
@@ -455,7 +477,7 @@ PRIVACY = f"""
       <tr><td>Expo (650 Industries, Inc., USA)</td><td>Passes alerts from our servers to your phone. It receives your phone's alert address and the text of each alert, which may include the name of a cupboard item.</td></tr>
       <tr><td>Google (Firebase Cloud Messaging) and, on iPhones, Apple</td><td>Deliver notifications to Android phones and iPhones.</td></tr>
       <tr><td>Open Food Facts (France)</td><td>Free, shared product databases: Open Food Facts, Open Beauty Facts, Open Pet Food Facts and Open Products Facts. When you scan a barcode, the app asks them what the product is, and when you open a food recall that has a barcode but no official photo, it asks for a photo. Only the barcode is sent, nothing about you, though like any website they'll see your IP address.</td></tr>
-      <tr><td>IONOS</td><td>Hosts this website.</td></tr>
+      {PRIVACY_MLKIT_ROW}<tr><td>IONOS</td><td>Hosts this website.</td></tr>
     </tbody>
   </table>
   <p>When you download the app from Google Play or the App Store, Google's or Apple's own privacy policy also applies. We may also share information if the law requires it, for example with the police or a court.</p>
@@ -556,7 +578,7 @@ SUPPORT = f"""
   <p>It's a list of things you have at home, like baby food, chargers or toys. Scan each item's barcode or type its name and brand, and we'll check every new recall against your list. The free cupboard holds 10 items; Premium has no limit.</p>
   <h3>How do I scan a barcode?</h3>
   <p>To add something to your cupboard, tap <strong>Scan a barcode</strong> in your cupboard. To check a product, for example while you're shopping, tap <strong>Check a product</strong> on the home screen. Allow the camera when your phone asks, then point it at the barcode and hold it steady for a moment. The frame turns green while it reads, which takes about a second. If the camera won't read it, you can type the numbers under the barcode instead.</p>
-  <h3>The scanner didn't know my product</h3>
+  {FAQ_RECEIPT}<h3>The scanner didn't know my product</h3>
   <p>We look products up in several free product databases, covering food, toiletries, cosmetics, pet food and household goods, but none of them knows everything. If yours isn't found, type its name and brand and it's added to your cupboard as normal. Your name for it then helps the next person who scans it.</p>
   <h3>What does "possible match" mean?</h3>
   <p>Most recalls only affect certain batches, so a name match doesn't always mean your pack is affected. When you see a possible match, open the recall and compare the batch code, best before date and pack size with your product. If yours doesn't match, tap <strong>Not mine</strong> and we won't alert you about it again.</p>
