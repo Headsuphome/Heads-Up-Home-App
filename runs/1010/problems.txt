@@ -1,0 +1,49 @@
+2:npm error code EUSAGE
+3:npm error
+4:npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.
+5:npm error
+6:npm error Missing: @react-native-ml-kit/text-recognition@2.0.0 from lock file
+7:npm error Missing: expo-file-system@57.0.7 from lock file
+8:npm error Missing: expo-iap@6.4.4 from lock file
+9:npm error Missing: expo-navigation-bar@57.0.3 from lock file
+10:npm error
+11:npm error Clean install a project
+12:npm error
+13:npm error Usage:
+14:npm error npm ci
+15:npm error
+16:npm error Options:
+17:npm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]
+18:npm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]
+19:npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]
+20:npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts] [--no-audit]
+21:npm error [--no-bin-links] [--no-fund] [--dry-run]
+22:npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]
+23:npm error [-ws|--workspaces] [--include-workspace-root] [--install-links]
+24:npm error
+25:npm error aliases: clean-install, ic, install-clean, isntall-clean
+26:npm error
+27:npm error Run "npm help ci" for more info
+28:npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-10T21_20_05_517Z-debug-0.log
+117: - Error and warning improvements
+124:> Task :gradle-plugin:settings-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+125:> Task :gradle-plugin:shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+126:> Task :expo-gradle-plugin:expo-autolinking-plugin-shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+127:> Task :expo-gradle-plugin:expo-autolinking-settings-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+150:> Task :expo-gradle-plugin:expo-max-sdk-override-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+151:> Task :gradle-plugin:react-native-gradle-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+152:> Task :expo-gradle-plugin:expo-autolinking-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+153:> Task :expo-module-gradle-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+347:> Task :react-native-safe-area-context:checkKotlinGradlePluginConfigurationErrors SKIPPED
+387:> Task :expo:checkKotlinGradlePluginConfigurationErrors SKIPPED
+389:> Task :expo-constants:checkKotlinGradlePluginConfigurationErrors SKIPPED
+391:> Task :expo-modules-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+393:> Task :expo-iap:checkKotlinGradlePluginConfigurationErrors SKIPPED
+396:> Task :expo-log-box:checkKotlinGradlePluginConfigurationErrors SKIPPED
+569:w: file:///home/runner/work/Heads-Up-Home-App/Heads-Up-Home-App/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/AppContext.kt:22:8 'typealias ErrorManagerModule = JSLoggerModule' is deprecated. Use JSLoggerModule instead.
+571:w: file:///home/runner/work/Heads-Up-Home-App/Heads-Up-Home-App/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/AppContext.kt:271:21 'typealias ErrorManagerModule = JSLoggerModule' is deprecated. Use JSLoggerModule instead.
+577:w: file:///home/runner/work/Heads-Up-Home-App/Heads-Up-Home-App/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/views/ViewDefinitionBuilder.kt:470:16 'val errorManager: JSLoggerModule?' is deprecated. Use AppContext.jsLogger instead.
+578:w: file:///home/runner/work/Heads-Up-Home-App/Heads-Up-Home-App/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/views/ViewDefinitionBuilder.kt:470:30 'fun reportExceptionToLogBox(codedException: CodedException): Unit' is deprecated. Use appContext.jsLogger.error(...) instead.
+579:w: file:///home/runner/work/Heads-Up-Home-App/Heads-Up-Home-App/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/views/ViewManagerDefinition.kt:41:16 'val errorManager: JSLoggerModule?' is deprecated. Use AppContext.jsLogger instead.
+580:w: file:///home/runner/work/Heads-Up-Home-App/Heads-Up-Home-App/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/views/ViewManagerDefinition.kt:41:30 'fun reportExceptionToLogBox(codedException: CodedException): Unit' is deprecated. Use appContext.jsLogger.error(...) instead.
+601:> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
