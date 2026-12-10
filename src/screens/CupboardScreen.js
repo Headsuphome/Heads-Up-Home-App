@@ -6,7 +6,7 @@ import { Button, EmptyState, SectionLabel } from '../components';
 import { newId } from '../storage';
 import { FREE_CUPBOARD_LIMIT, canAddToCupboard, isPremium } from '../plans';
 
-export default function CupboardScreen({ prefs, update, matches, recallsById, openRecall, openPremium, openScan }) {
+export default function CupboardScreen({ prefs, update, matches, recallsById, openRecall, openPremium, openScan, openReceipt }) {
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState('');
   const [brand, setBrand] = useState('');
@@ -40,7 +40,7 @@ export default function CupboardScreen({ prefs, update, matches, recallsById, op
 
   const doneWith = (recallId) => update((p) => ({ flagged: (p.flagged || []).filter((f) => f.recallId !== recallId) }));
 
-  const soon = (what) => Alert.alert(`${what} is coming soon`, `It'll be part of Premium. For now, scan the barcode or type the product name and brand.`);
+  const receiptMessage = 'Receipt scanning is part of Premium. Snap a shopping receipt and add everything you bought in one go.';
 
   return (
     <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
@@ -83,10 +83,10 @@ export default function CupboardScreen({ prefs, update, matches, recallsById, op
               <Text style={styles.scanText}>Scan a barcode</Text>
               <Text style={styles.scanTag}>Adds it in seconds</Text>
             </Pressable>
-            <Pressable onPress={() => soon('Receipt scanning')} style={styles.soon} accessibilityRole="button">
-              <Ionicons name="receipt-outline" size={22} color={colors.muted} />
-              <Text style={styles.soonText}>Snap a receipt</Text>
-              <Text style={styles.soonTag}>Premium · coming soon</Text>
+            <Pressable onPress={() => (premium ? openReceipt() : openPremium(receiptMessage))} style={styles.scan} accessibilityRole="button">
+              <Ionicons name="receipt-outline" size={24} color={colors.accent} />
+              <Text style={styles.scanText}>Snap a receipt</Text>
+              <Text style={styles.scanTag}>{premium ? 'Adds a whole shop' : 'Premium'}</Text>
             </Pressable>
           </View>
         </View>

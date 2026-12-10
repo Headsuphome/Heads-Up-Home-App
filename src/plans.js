@@ -23,9 +23,9 @@ export const PRICES = {
 /** What Premium adds, for the Premium page. `ready` false is shown as "Coming soon". */
 export const PREMIUM_BENEFITS = [
   { icon: 'infinite', title: 'Unlimited cupboard', text: `Add everything in your home, not just ${FREE_CUPBOARD_LIMIT} items. Every one is checked against each new recall.`, ready: true },
+  { icon: 'receipt', title: 'Receipt scanning', text: 'Snap a shopping receipt to add everything you bought in one go. Read on your phone, never uploaded.', ready: true },
   { icon: 'people', title: 'Household sharing', text: 'One Premium for the whole family. Share your cupboard so everyone hears about a recall, wherever they are.', ready: false },
   { icon: 'time', title: 'Recall history and refund helper', text: 'A record of the recalls that affected you, with clear steps to get your money back.', ready: false },
-  { icon: 'receipt', title: 'Receipt scanning', text: 'Snap a shopping receipt to add everything you bought in one go.', ready: false },
   { icon: 'shield-checkmark', title: 'Second-hand checker', text: 'Check prams, car seats and toys for recalls before you buy them second-hand.', ready: false },
   { icon: 'heart', title: 'Support an independent UK app', text: 'Your subscription keeps safety alerts free for everyone.', ready: true },
 ];
@@ -62,9 +62,9 @@ export const PLANS = [
     features: [
       { text: 'Everything in Free', ready: true },
       { text: 'Unlimited cupboard', ready: true },
+      { text: 'Receipt scanning', ready: true },
       { text: 'Household sharing for the whole family', ready: false },
       { text: 'Recall history and refund helper', ready: false },
-      { text: 'Receipt scanning', ready: false },
       { text: 'Second-hand checker for prams, car seats and toys', ready: false },
     ],
   },

@@ -103,7 +103,7 @@ export async function syncToAccount(prefs) {
       name: i.name,
       brand: i.brand || null,
       barcode: i.barcode || null,
-      added_via: i.barcode ? 'barcode' : 'manual',
+      added_via: i.via === 'receipt' ? 'receipt' : i.barcode ? 'barcode' : 'manual',
       dismissed_recalls: i.dismissed || [],
     })));
   }

@@ -7,14 +7,16 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "test": "node --test tests/logic.test.mjs tests/plans.test.mjs"
+    "test": "node --test tests/logic.test.mjs tests/plans.test.mjs tests/receipt.test.mjs"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
     "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-ml-kit/text-recognition": "2.0.0",
     "expo": "^57.0.31",
     "expo-camera": "~57.0.6",
     "expo-constants": "~57.0.22",
+    "expo-file-system": "~57.0.7",
     "expo-font": "~57.0.4",
     "expo-iap": "~6.4.1",
     "expo-navigation-bar": "~57.0.0",

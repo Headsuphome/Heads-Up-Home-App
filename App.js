@@ -20,6 +20,7 @@ import DetailScreen from './src/screens/DetailScreen';
 import OnboardingScreen from './src/screens/OnboardingScreen';
 import PremiumScreen from './src/screens/PremiumScreen';
 import ScanScreen from './src/screens/ScanScreen';
+import ReceiptScreen from './src/screens/ReceiptScreen';
 import WhyScreen from './src/screens/WhyScreen';
 import { alertPermission, deleteAccount, enableNotifications, ensureAccount, getSession, isExpoGo, refreshAlertRegistration, sendTestAlert, syncToAccount } from './src/account';
 
@@ -39,6 +40,7 @@ function Main() {
   const [premium, setPremium] = useState(null); // { reason } while the plans screen is open
   const [scan, setScan] = useState(null); // { mode } while the barcode scanner is open
   const [why, setWhy] = useState(false); // the "Why it matters" screen
+  const [receipt, setReceipt] = useState(false); // the receipt scanner (Premium)
   const [recalls, setRecalls] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -145,13 +147,14 @@ function Main() {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (premium) { setPremium(null); return true; }
       if (scan) { setScan(null); return true; }
+      if (receipt) { setReceipt(false); return true; }
       if (why) { setWhy(false); return true; }
       if (open) { setOpen(null); return true; }
       if (tab !== 'home') { setTab('home'); return true; }
       return false;
     });
     return () => sub.remove();
-  }, [open, tab, premium, scan, why]);
+  }, [open, tab, premium, scan, why, receipt]);
 
   const matches = useMemo(() => cupboardMatches(prefs.cupboard, recalls), [prefs.cupboard, recalls]);
   const recallsById = useMemo(() => Object.fromEntries(recalls.map((r) => [r.id, r])), [recalls]);
@@ -161,6 +164,14 @@ function Main() {
   const openPremium = useCallback((reason) => setPremium({ reason: typeof reason === 'string' ? reason : null }), []);
   const openScan = useCallback((mode) => setScan({ mode: mode === 'add' ? 'add' : 'check' }), []);
   const openWhy = useCallback(() => setWhy(true), []);
+  const openReceipt = useCallback(() => setReceipt(true), []);
+  const addFromReceipt = useCallback((items) => {
+    const at = new Date().toISOString();
+    update((p) => ({ cupboard: [...items.map((item) => ({ id: newId(), dismissed: [], addedAt: at, ...item })), ...p.cupboard] }));
+    setReceipt(false);
+    setOpen(null);
+    setTab('cupboard');
+  }, [update]);
   const addScanned = useCallback((item) => {
     update((p) => ({ cupboard: [{ id: newId(), dismissed: [], addedAt: new Date().toISOString(), ...item }, ...p.cupboard] }));
   }, [update]);
@@ -184,7 +195,7 @@ function Main() {
     setOpen(null);
   };
 
-  const shared = { recalls, prefs, update, matches, recallsById, openRecall, goTo, account, onEnableAlerts: enableAlerts, onTestAlert: testAlert, onDeleteData: deleteMyData, openPremium, openScan, openWhy };
+  const shared = { recalls, prefs, update, matches, recallsById, openRecall, goTo, account, onEnableAlerts: enableAlerts, onTestAlert: testAlert, onDeleteData: deleteMyData, openPremium, openScan, openWhy, openReceipt };
 
   if (!ready) {
     return (
@@ -218,6 +229,8 @@ function Main() {
         onClose={() => setScan(null)}
       />
     );
+  } else if (receipt) {
+    screen = <ReceiptScreen cupboard={prefs.cupboard} onAddMany={addFromReceipt} onClose={() => setReceipt(false)} />;
   } else if (why) {
     screen = <WhyScreen recalls={recalls} prefs={prefs} matches={matches} onClose={() => setWhy(false)} />;
   } else if (open) {
@@ -235,7 +248,7 @@ function Main() {
 
   // Full-screen pages (a recall, plans, scanner, "Why it matters") hide the tab bar, so keep
   // their bottom buttons clear of the phone's own navigation bar.
-  const showTabs = !open && !premium && !scan && !why;
+  const showTabs = !open && !premium && !scan && !why && !receipt;
 
   return (
     <View style={[styles.root, { paddingTop: insets.top, paddingBottom: showTabs ? 0 : insets.bottom }]}>
