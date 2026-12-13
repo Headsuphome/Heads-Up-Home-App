@@ -1,0 +1,1099 @@
+{
+ "fsa": {
+  "count": 12,
+  "seconds": 1.781,
+  "categories": {
+   "food-drink": 12
+  },
+  "sample": [
+   {
+    "id": "fsa:FSA-AA-59-2026",
+    "title": "COOK recalls Beef & Red Wine Bolognese Sauce because of undeclared celery",
+    "publishedAt": "2026-12-09T00:00:00.000Z",
+    "categories": [
+     "food-drink"
+    ],
+    "risk": null,
+    "summary": "Celery\nThis product contains celery making it a possible health risk for anyone with an allergy to celery.",
+    "advice": "If you have bought the above product and have an allergy to celery, do not eat it. Instead return it to the store from where it was bought, call COOK on 01732 7",
+    "products": [
+     {
+      "name": "Beef & Red Wine Bolognese Sauce",
+      "barcode": null,
+      "batches": [
+       "All batch codes"
+      ]
+     }
+    ],
+    "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-59-2026",
+    "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-AA-59-2026/FSA-AA-59-2026-COOK-recalls-Beef-Red-Wine-Bolognese-sauce-because-of-undeclared-celery.pdf",
+    "imageUrl": null
+   },
+   {
+    "id": "fsa:FSA-AA-58-2026",
+    "title": "Healthy Fit recalls Protein Peanut Butter bars because of undeclared almond, cashew, hazelnut and pistachio (nuts)",
+    "publishedAt": "2026-12-09T00:00:00.000Z",
+    "categories": [
+     "food-drink"
+    ],
+    "risk": null,
+    "summary": "The product contains almond, cashew, hazelnut and pistachio (nuts) making it a possible health risk for anyone with an allergy to almond, cashew, hazelnut and/o",
+    "advice": "If you have bought the above product, do not eat it. Instead, return it to where you bought it from for a full refund. Any customers with queries or concerns ca",
+    "products": [
+     {
+      "name": "Healthy Fit Protein Bar Peanut Butter",
+      "barcode": null,
+      "batches": [
+       "All Batch Codes"
+      ]
+     }
+    ],
+    "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-58-2026",
+    "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-AA-58-2026/FSA-AA-58-2026-Lidl-Recall-of-Healthyfit-Vegan-Protein-Bar-Peanut-Butter-60g.pdf",
+    "imageUrl": null
+   },
+   {
+    "id": "fsa:FSA-AA-54-2026-update-2",
+    "title": "Update 2 - Healthy Fit recalls Protein Bars because of undeclared peanuts",
+    "publishedAt": "2026-12-09T00:00:00.000Z",
+    "categories": [
+     "food-drink"
+    ],
+    "risk": null,
+    "summary": "Allergen: Peanuts\nThese products contain peanuts making them a possible health risk for anyone with an allergy to peanuts.",
+    "advice": "If you have bought the above products, do not eat them. Instead, return them to where you bought them from for a full refund. Any customers with queries or conc",
+    "products": [
+     {
+      "name": "Healthy Fit Vegan Protein Bar Hazelnut Nougat",
+      "barcode": null,
+      "batches": [
+       "All Batch Codes"
+      ]
+     },
+     {
+      "name": "Healthy Fit Protein Bar Pistachio",
+      "barcode": null,
+      "batches": [
+       "All Batch Codes"
+      ]
+     },
+     {
+      "name": "Healthy Fit Protein Bar Hazelnut Praline",
+      "barcode": null,
+      "batches": [
+       "All Batch Codes"
+      ]
+     }
+    ],
+    "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-54-2026-update-2",
+    "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-AA-54-2026-update-2/FSA-AA-54-2026-Update-2-Lidl-Recall-of-Healthyfit-Vegan-Protein-Bars.pdf",
+    "imageUrl": null
+   }
+  ]
+ },
+ "opss": {
+  "count": 76,
+  "seconds": 3.217,
+  "categories": {
+   "home-furniture": 6,
+   "electrical": 10,
+   "toys": 26,
+   "clothing": 5,
+   "baby-children": 16,
+   "other": 2,
+   "trades-tools": 16
+  },
+  "sample": [
+   {
+    "id": "opss:2612-0067",
+    "title": "2L Multipurpose Blender sold via Amazon",
+    "publishedAt": "2026-12-11T00:00:00.000Z",
+    "categories": [
+     "home-furniture"
+    ],
+    "risk": "serious",
+    "summary": "The product presents a serious risk of fire because the mains plug was not fitted with a fuse link which conforms to BS 1362. It was found that there was no sec",
+    "advice": "The import has been rejected at the border.\nAdditional information\nPSD notification number: 2612-0067\nNotified by: Local Authority Trading Standards",
+    "products": [
+     {
+      "name": "2L Multipurpose Blender sold via Amazon",
+      "barcode": null,
+      "batches": []
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-2l-multipurpose-blender-sold-via-amazon-2612-0067",
+    "documentUrl": "https://assets.publishing.service.gov.uk/media/6b1c134caa474bcabefc4688/2612-0067-product-safety-report-high-speed-blender.pdf",
+    "imageUrl": null
+   },
+   {
+    "id": "opss:2601-0339",
+    "title": "Temperature Control Socket",
+    "publishedAt": "2026-12-11T00:00:00.000Z",
+    "categories": [
+     "electrical"
+    ],
+    "risk": "high",
+    "summary": "The transformer was found to have primary and secondary windings in contact, potentially compromising the reinforced insulation required between mains voltage a",
+    "advice": "The import has been rejected at the border and destroyed.\nAdditional information\nPSD notification number: 2601-0339\nNotified by: Local Authority Trading Standar",
+    "products": [
+     {
+      "name": "Temperature Control Socket",
+      "barcode": null,
+      "batches": []
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-temperature-control-socket-2601-0339",
+    "documentUrl": "https://assets.publishing.service.gov.uk/media/6b1c10e09155be4b7811ee60/2601-0339-product-safety-report-temperature-control-socket.pdf",
+    "imageUrl": null
+   },
+   {
+    "id": "opss:2604-0049",
+    "title": "Electric Soft Bullet Gun Toy",
+    "publishedAt": "2026-12-11T00:00:00.000Z",
+    "categories": [
+     "toys"
+    ],
+    "risk": "serious",
+    "summary": "The product presents a serious risk of asphyxiation because the flexible plastic bag used for the packaging has an area greater than 100 mm × 100 mm and has a m",
+    "advice": "The import has been rejected at the border and destroyed\nAdditional information\nPSD notification number: 2604-0049\nNotified by: Local Authority Trading Standard",
+    "products": [
+     {
+      "name": "Electric Soft Bullet Gun Toy",
+      "barcode": null,
+      "batches": []
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-electric-soft-bullet-gun-toy-2604-0049",
+    "documentUrl": "https://assets.publishing.service.gov.uk/media/6b1c0da9984d0a9fa8f8b488/2604-0049-product-safety-report-electric-soft-bullet-gun.pdf",
+    "imageUrl": null
+   }
+  ]
+ },
+ "mhra": {
+  "count": 8,
+  "seconds": 0.364,
+  "categories": {
+   "medicines": 8,
+   "baby-children": 1
+  },
+  "sample": [
+   {
+    "id": "mhra:EL26A53",
+    "title": "Metronidazole 200mg Tablets",
+    "publishedAt": "2026-12-07T00:00:00.000Z",
+    "categories": [
+     "medicines"
+    ],
+    "risk": "low",
+    "summary": "Dawa Limited have informed the MHRA that a small number of packs of Metronidazole 200 mg Tablets have been incorrectly packed with the Patient Information Leafl",
+    "advice": "Patients should continue to take medicines from this batch as prescribed by their healthcare professional. The leaflet error does not affect the quality of the ",
+    "products": [
+     {
+      "name": "Metronidazole 200mg Tablets",
+      "barcode": null,
+      "batches": [
+       "250104"
+      ]
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/drug-device-alerts/class-4-medicines-defect-notification-dawa-limited-metronidazole-200mg-tablets-el-26-a-slash-53",
+    "documentUrl": "https://assets.publishing.service.gov.uk/media/6b16967db04836b2d1123ffe/Class_4_Medicines_Defect_Notification_Dawa_Limited__Metronidazole_200mg_Tablets__EL_26_A53.pdf",
+    "imageUrl": null
+   },
+   {
+    "id": "mhra:EL26A52",
+    "title": "PROSTAP PD DCS 1.88 mg powder and solvent for prolonged-release suspension for injection in pre-filled syringe",
+    "publishedAt": "2026-11-25T00:00:00.000Z",
+    "categories": [
+     "medicines"
+    ],
+    "risk": "low",
+    "summary": "Takeda UK Limited has identified an error in the administration instructions and labelling for PROSTAP PD DCS 1.88 mg. The product should only be administered b",
+    "advice": "Patients should continue treatment as advised by their healthcare professional. The quality of the product is not affected.\nThis product should be prepared, rec",
+    "products": [
+     {
+      "name": "PROSTAP PD DCS 1.88 mg powder and solvent for prolonged-release suspension for injection in pre-filled syringe",
+      "barcode": null,
+      "batches": [
+       "523373",
+       "518961"
+      ]
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/drug-device-alerts/class-4-medicines-defect-notification-takeda-uk-limited-prostap-pd-dcs-1-dot-88-mg-powder-and-solvent-for-prolonged-release-suspension-for-injection-in-pre-filled-syringe-el-26-a-slash-52",
+    "documentUrl": "https://assets.publishing.service.gov.uk/media/6b0595473b5f368fc2e13b2f/Class_4_Medicines_Defect_Notification_Takeda_UK_Limited__PROSTAP_PD_DCS_1.88_mg_powder_and_solvent_for_prolonged-release_suspension_for_injection_in_pre-filled_syringe__EL_26_A52.pdf",
+    "imageUrl": null
+   },
+   {
+    "id": "mhra:EL26A51",
+    "title": "Bexarotene 75 mg soft capsules",
+    "publishedAt": "2026-11-25T00:00:00.000Z",
+    "categories": [
+     "medicines"
+    ],
+    "risk": "medium",
+    "summary": "Mercury Pharmaceuticals Limited is recalling Bexarotene 75 mg Soft Capsules, batch 5GJ0551, as a precautionary measure following the identification of several c",
+    "advice": "This is a Pharmacy and Wholesaler level recall; therefore, no further action is required by patients.\nThe recall is out of an abundance of caution and no patien",
+    "products": [
+     {
+      "name": "Bexarotene 75 mg soft capsules",
+      "barcode": null,
+      "batches": [
+       "5GJ0551"
+      ]
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/drug-device-alerts/class-3-medicines-recall-mercury-pharmaceuticals-limited-bexarotene-75-mg-soft-capsules-el-26-a-slash-51",
+    "documentUrl": "https://assets.publishing.service.gov.uk/media/6b059853f5eac00330c035ca/Class_3_Medicines_Recall_Mercury_Pharmaceuticals_Limited__Bexarotene_75_mg_soft_capsules__EL26A51.pdf",
+    "imageUrl": null
+   }
+  ]
+ },
+ "mhra-fsn": {
+  "count": 1,
+  "seconds": 0.349,
+  "categories": {
+   "medicines": 1
+  },
+  "sample": [
+   {
+    "id": "mhra-fsn:41422412",
+    "title": "Raz Mobile Shower Commode Chair (Raz Design)",
+    "publishedAt": "2026-11-04T12:00:00.000Z",
+    "categories": [
+     "medicines"
+    ],
+    "risk": null,
+    "summary": "The manufacturer has issued a field safety notice for this device. The notice explains the problem and what to do.",
+    "advice": "Read the manufacturer's notice. If you use this device, contact the supplier, your pharmacist or the clinic that gave it to you. Don't stop using a device you r",
+    "products": [
+     {
+      "name": "Raz Mobile Shower Commode Chair",
+      "barcode": null,
+      "batches": [],
+      "notes": "Model: Raz-AT (Z300), Raz-ART (Z333), Raz-SP (Z200), ZUM-SP (Z222)"
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/drug-device-alerts/field-safety-notices-9-to-13-november-2026#raz-design-raz-mobile-shower-commode-chair",
+    "documentUrl": "https://mhra-gov.filecamp.com/s/d/QiBDX83K32H0ToNI",
+    "imageUrl": null
+   }
+  ]
+ },
+ "vmd": {
+  "count": 2,
+  "seconds": 0.027,
+  "categories": {
+   "pets": 2
+  },
+  "sample": [
+   {
+    "id": "vmd:-for-injection-for-dogs-and-cats-product-defect-recall-alert",
+    "title": "Sededorm 1 mg/ml Solution for Injection for Dogs and Cats",
+    "publishedAt": "2026-11-17T11:43:00.000Z",
+    "categories": [
+     "pets"
+    ],
+    "risk": null,
+    "summary": "Mislabelling issues in the product packaging.",
+    "advice": "Please note that this recall only affects products in this batch which are mislabelled in the Spanish language. Vetpharma Animal Health S.L. is contacting whole",
+    "products": [
+     {
+      "name": "Sededorm 1mg/ml Solution for Injection for Dogs and Cats Vm 32509/4000",
+      "barcode": null,
+      "batches": [
+       "X-006"
+      ]
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/government/news/sededorm-1-mgml-solution-for-injection-for-dogs-and-cats-product-defect-recall-alert",
+    "documentUrl": null,
+    "imageUrl": null
+   },
+   {
+    "id": "vmd:ion-for-cutaneous-administration-product-defect-recall-alert",
+    "title": "Scabigard Suspension for Cutaneous Administration",
+    "publishedAt": "2026-04-02T11:07:43.000Z",
+    "categories": [
+     "pets"
+    ],
+    "risk": null,
+    "summary": "The affected batches may not demonstrate the expected signs of take following administration.",
+    "advice": "This recall applies to the following batches: Zoetis is contacting wholesalers and veterinarians to immediately review inventory and quarantine products subject",
+    "products": [
+     {
+      "name": "Scabigard Suspension for Cutaneous Administration",
+      "barcode": null,
+      "batches": [
+       "7482095A01",
+       "7482095A02",
+       "7482095B01",
+       "7482095B02",
+       "7482095D01"
+      ]
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/government/news/scabigard-suspension-for-cutaneous-administration-product-defect-recall-alert",
+    "documentUrl": null,
+    "imageUrl": null
+   }
+  ]
+ },
+ "fss": {
+  "count": 1,
+  "seconds": 1.049,
+  "categories": {
+   "food-drink": 1
+  },
+  "sample": [
+   {
+    "id": "fss:brookie-bakery-recalls-bake-haus-cake-custard-because-of-undeclared-egg-and-soya",
+    "title": "Allergy alert\n2 December 2026\nBrookie Bakery recalls Bake Haus Cake & Custard because of undeclared egg and soya",
+    "publishedAt": "2026-12-02T12:00:00.000Z",
+    "categories": [
+     "food-drink"
+    ],
+    "risk": null,
+    "products": [
+     {
+      "name": "2 December 2026\nBrookie Bakery recalls Bake Haus Cake & Custard because of undeclared egg and soya",
+      "barcode": null,
+      "batches": []
+     }
+    ],
+    "sourceUrl": "https://www.foodstandards.gov.scot/alerts/brookie-bakery-recalls-bake-haus-cake-custard-because-of-undeclared-egg-and-soya",
+    "documentUrl": null,
+    "imageUrl": null
+   }
+  ]
+ },
+ "hse": {
+  "count": 2,
+  "seconds": 0.395,
+  "categories": {
+   "trades-tools": 2
+  },
+  "sample": [
+   {
+    "id": "hse:ED02-2025",
+    "title": "Excavators : Use of safety control lever or isolation devices",
+    "publishedAt": "2025-08-01T09:00:00.000Z",
+    "categories": [
+     "trades-tools"
+    ],
+    "risk": null,
+    "summary": "Safety notice: There is a risk that people can be struck by the excavator or a load if the excavator operator does not use the safety control lever or isolation",
+    "advice": "Duty holders must, so far as reasonably practicable, ensure the safety of persons in the working arc of slewing plant and also any load, with the proper plannin",
+    "products": [
+     {
+      "name": "Excavators : Use of safety control lever or isolation devices",
+      "barcode": null,
+      "batches": [],
+      "notes": "Who it's for: Excavator operators, slingers and anyone working near them"
+     }
+    ],
+    "sourceUrl": "https://www.hse.gov.uk/safetybulletins/excavators-safety-control-lever-isolation-devices.htm",
+    "documentUrl": null,
+    "imageUrl": null
+   },
+   {
+    "id": "hse:EPD01-2025",
+    "title": "Risk from height adjustable display screen stands in schools and other education settings",
+    "publishedAt": "2025-05-01T09:00:00.000Z",
+    "categories": [
+     "trades-tools"
+    ],
+    "risk": null,
+    "summary": "Safety notice: Certain motorised display screen wall mounts intended for use in schools and educational establishments are a serious risk of injury.",
+    "advice": "Users and leaders in education settings\nEmployers and governing bodies in schools and other education settings have a legal duty to ensure that this equipment i",
+    "products": [
+     {
+      "name": "Risk from height adjustable display screen stands in schools and other education settings",
+      "barcode": null,
+      "batches": [],
+      "notes": "Who it's for: Users, installers and procurers of height adjustable display scree"
+     }
+    ],
+    "sourceUrl": "https://www.hse.gov.uk/safetybulletins/risk-from-height-adjustable-display-screen-education.htm",
+    "documentUrl": null,
+    "imageUrl": null
+   }
+  ]
+ },
+ "eu": {
+  "count": 467,
+  "seconds": 8.452,
+  "categories": {
+   "clothing": 81,
+   "baby-children": 51,
+   "trades-tools": 27,
+   "other": 33,
+   "toys": 133,
+   "cosmetics": 94,
+   "home-furniture": 23,
+   "electrical": 70,
+   "pets": 2
+  },
+  "sample": [
+   {
+    "id": "eu:SR-03208-26",
+    "title": "Jojo Maman Bébé Baby Jacket Flower (children's jacket)",
+    "publishedAt": "2026-11-13T12:00:00.000Z",
+    "categories": [
+     "clothing",
+     "baby-children"
+    ],
+    "risk": "serious",
+    "summary": "Reported as dangerous in the EU by Luxembourg (chemical, environment). The outer fabric areas of the product has high concentrations of C9–C14 (perfluorocarboxy",
+    "advice": "Action taken in the EU: Withdrawal of the product from the market. If you have this product, stop using it and contact the seller. It may also have been sold in",
+    "products": [
+     {
+      "name": "Jojo Maman Bébé Baby Jacket Flower",
+      "barcode": "5054298241091",
+      "batches": [],
+      "notes": "Model: C52-683-145-000161"
+     }
+    ],
+    "sourceUrl": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10118633",
+    "documentUrl": null,
+    "imageUrl": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/11241880"
+   },
+   {
+    "id": "eu:SR-03217-26",
+    "title": "s.Oliver (cap)",
+    "publishedAt": "2026-11-13T12:00:00.000Z",
+    "categories": [
+     "clothing"
+    ],
+    "risk": "serious",
+    "summary": "Reported as dangerous in the EU by Luxembourg (chemical, environment). The outer fabric areas of the product has high concentrations of C9–C14 (perfluorocarboxy",
+    "advice": "Action taken in the EU: Withdrawal of the product from the market. If you have this product, stop using it and contact the seller. It may also have been sold in",
+    "products": [
+     {
+      "name": "s.Oliver Cap",
+      "barcode": "4099979071513",
+      "batches": [],
+      "notes": "Model: 10.2.17.25.271, 2175334.5906.ONE SIZE"
+     }
+    ],
+    "sourceUrl": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10118634",
+    "documentUrl": null,
+    "imageUrl": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/11241884"
+   },
+   {
+    "id": "eu:SR-03223-26",
+    "title": "FB Sister, New Yorker (jacket)",
+    "publishedAt": "2026-11-13T12:00:00.000Z",
+    "categories": [
+     "clothing"
+    ],
+    "risk": "serious",
+    "summary": "Reported as dangerous in the EU by Luxembourg (chemical, environment). The outer fabric of the product has an excessive quantity of C9–C14 PFCA  related compoun",
+    "advice": "Action taken in the EU: Withdrawal of the product from the market. If you have this product, stop using it and contact the seller. It may also have been sold in",
+    "products": [
+     {
+      "name": "FB Sister, New Yorker Jacket",
+      "barcode": null,
+      "batches": [],
+      "notes": "Model: 02.02.152.1193"
+     }
+    ],
+    "sourceUrl": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10118635",
+    "documentUrl": null,
+    "imageUrl": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/11241886"
+   }
+  ]
+ },
+ "backfill-fsa-batch": {
+  "scanned": 40,
+  "done": false
+ },
+ "backfill-fsa": {
+  "count": 40,
+  "seconds": 2.843,
+  "categories": {
+   "food-drink": 40
+  },
+  "sample": [
+   {
+    "id": "fsa:FSA-PRIN-56-2024",
+    "title": "Tesco recalls Tesco 10 Cooked Beef Slices because of an incorrect use-by date",
+    "publishedAt": "2024-12-15T00:00:00.000Z",
+    "categories": [
+     "food-drink"
+    ],
+    "risk": null,
+    "summary": "The product listed above has been labelled with an incorrect ‘use-by’ which makes it unsafe to eat after the correct ‘use-by’ date of 24 December 2024.",
+    "advice": "If you have bought the above product do not eat it. Instead, return it to the Tesco store for a full refund. For further information, please contact customer se",
+    "products": [
+     {
+      "name": "name: Tesco 10 Cooked Beef Slices",
+      "barcode": null,
+      "batches": []
+     }
+    ],
+    "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-56-2024",
+    "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-PRIN-56-2024/new-RackMultipart20241215-30-jnpfe.pdf",
+    "imageUrl": null
+   },
+   {
+    "id": "fsa:FSA-PRIN-57-2024",
+    "title": "Dunnes Stores recalls several cheeses and products containing cheese because of possible contamination with Listeria monocytogenes",
+    "publishedAt": "2024-12-18T00:00:00.000Z",
+    "categories": [
+     "food-drink"
+    ],
+    "risk": null,
+    "summary": "The possible presence of Listeria monocytogenes in the products listed above.\nSymptoms caused by this organism can be similar to flu and include high temperatur",
+    "advice": "If you have bought the above products do not eat them. Instead, return them to the store from where they were bought for a full refund.",
+    "products": [
+     {
+      "name": "Dunnes Stores Wicklow Smoked Cheddar",
+      "barcode": null,
+      "batches": []
+     },
+     {
+      "name": "Dunnes Stores Wicklow Tomato & Herb Cheddar",
+      "barcode": null,
+      "batches": []
+     },
+     {
+      "name": "Dunnes Stores Wicklow Nettle & Chive Cheddar",
+      "barcode": null,
+      "batches": []
+     },
+     {
+      "name": "Dunnes Stores Wicklow Blue Brie",
+      "barcode": null,
+      "batches": []
+     },
+     {
+      "name": "Simply Better Irish Brie Cheese & Cranberry Quiche",
+      "barcode": null,
+      "batches": []
+     },
+     {
+      "name": "Simply Better Wicklow Ban in Ceramic Dish",
+      "barcode": null,
+      "batches": []
+     },
+     {
+      "name": "Simply Better Double Cream Wicklow Ban",
+      "barcode": null,
+      "batches": []
+     },
+     {
+      "name": "Simply Better Farmhouse Irish Cheese Selection",
+      "barcode": null,
+      "batches": []
+     },
+     {
+      "name": "Simply Better & Neven Maguire Cheese Selection",
+      "barcode": null,
+      "batches": []
+     }
+    ],
+    "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-57-2024",
+    "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-PRIN-57-2024/new-RackMultipart20241218-44-uqfsqz.pdf",
+    "imageUrl": null
+   },
+   {
+    "id": "fsa:FSA-PRIN-58-2024",
+    "title": "Wicklow Farmhouse Cheese is recalling cheese products because of possible contamination with Listeria monocytogenes.",
+    "publishedAt": "2024-12-20T00:00:00.000Z",
+    "categories": [
+     "food-drink"
+    ],
+    "risk": null,
+    "summary": "The possible presence of Listeria monocytogenes in the products listed above.\nSymptoms caused by this organism can be similar to flu and include high temperatur",
+    "advice": "If you have bought the above products do not eat them. Instead, return them to the store from where they were bought for a full refund.",
+    "products": [
+     {
+      "name": "Ballykilty Baking Brie",
+      "barcode": null,
+      "batches": [],
+      "notes": "All batches"
+     },
+     {
+      "name": "St Killian Cheese",
+      "barcode": null,
+      "batches": [],
+      "notes": "All batches"
+     },
+     {
+      "name": "Baking St Killian Cheese",
+      "barcode": null,
+      "batches": [],
+      "notes": "All batches"
+     },
+     {
+      "name": "Wicklow Ban",
+      "barcode": null,
+      "batches": [],
+      "notes": "All batches"
+     },
+     {
+      "name": "Wicklow Blue Brie",
+      "barcode": null,
+      "batches": [],
+      "notes": "All batches"
+     },
+     {
+      "name": "St Killians",
+      "barcode": null,
+      "batches": [],
+      "notes": "All batches"
+     },
+     {
+      "name": "Wicklow Farmhouse Cheddar Wedge",
+      "barcode": null,
+      "batches": [],
+      "notes": "All batches"
+     },
+     {
+      "name": "Wicklow Gold Tomato & Herb",
+      "barcode": null,
+      "batches": [],
+      "notes": "All batches"
+     },
+     {
+      "name": "Drunken Saint",
+      "barcode": null,
+      "batches": [],
+      "notes": "All batches"
+     }
+    ],
+    "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-58-2024",
+    "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-PRIN-58-2024/new-RackMultipart20241220-16-iucdkf.pdf",
+    "imageUrl": null
+   }
+  ]
+ },
+ "backfill-opss-batch": {
+  "scanned": 40,
+  "done": false
+ },
+ "backfill-opss": {
+  "count": 40,
+  "seconds": 2.194,
+  "categories": {
+   "other": 4,
+   "electrical": 6,
+   "trades-tools": 5,
+   "toys": 5,
+   "home-furniture": 9,
+   "baby-children": 8,
+   "clothing": 3,
+   "cosmetics": 1
+  },
+  "sample": [
+   {
+    "id": "opss:2411-0068",
+    "title": "Mammut Barryvox 2 and Barryvox S2 Avalanche Transceivers",
+    "publishedAt": "2024-12-13T00:00:00.000Z",
+    "categories": [
+     "other"
+    ],
+    "risk": "high",
+    "summary": "The products present a risk of entrapment and injuries as it has been identified that a malfunction can occur due to an assembly issue. The main switch on the a",
+    "advice": "The products have been recalled from end users.\nOwners of the affected products should contact Mammut for a repair/replacement by filling in the return form her",
+    "products": [
+     {
+      "name": "Mammut Barryvox 2 and Barryvox S2 Avalanche Transceivers",
+      "barcode": null,
+      "batches": []
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-recall-mammut-barryvox-2-and-barryvox-s2-avalanche-transceivers-2411-0068",
+    "documentUrl": "https://assets.publishing.service.gov.uk/media/675c3c7b1857548bccbcf9de/2411-0068-product-recall-mammut-barryvox-v1.pdf",
+    "imageUrl": null
+   },
+   {
+    "id": "opss:2412-0030",
+    "title": "Waizhiua Hot Glue Gun sold via Amazon",
+    "publishedAt": "2024-12-13T00:00:00.000Z",
+    "categories": [
+     "electrical"
+    ],
+    "risk": "serious",
+    "summary": "The product presents a serious risk of electric shock due to the plug pins being too close to the periphery of the plug. Users can access live parts when pluggi",
+    "advice": "The import has been rejected at the border and destroyed.\nAdditional information\nPSD notification: 2412-0030\nNotified by: Local Authority Trading Standards",
+    "products": [
+     {
+      "name": "Waizhiua Hot Glue Gun sold via Amazon",
+      "barcode": null,
+      "batches": []
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-waizhiua-hot-glue-gun-sold-via-amazon-2412-0030",
+    "documentUrl": "https://assets.publishing.service.gov.uk/media/6798b628fe1eabe7d7a22d25/2412-0030-product-safety-report-waizhiua-hot-glue-gun.pdf",
+    "imageUrl": null
+   },
+   {
+    "id": "opss:2412-0031",
+    "title": "JUSFIT Cordless Reciprocating Saw",
+    "publishedAt": "2024-12-18T00:00:00.000Z",
+    "categories": [
+     "trades-tools"
+    ],
+    "risk": "serious",
+    "summary": "The product presents risk of fire and electric shock as the transformer for the product was of poor build quality because the primary and secondary windings wer",
+    "advice": "The import has been rejected at the border and destroyed.\nAdditional information\nPSD case number: 2412-0031\nNotified by: Local Authority Trading Standards",
+    "products": [
+     {
+      "name": "JUSFIT Cordless Reciprocating Saw",
+      "barcode": null,
+      "batches": []
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/product-safety-alerts-reports-recalls/product-safety-report-jusfit-cordless-reciprocating-saw-2412-0031",
+    "documentUrl": "https://assets.publishing.service.gov.uk/media/6786bb073a9388161c5d23cb/2412-0031-product-safety-report-cordless-reciprocating-saw.pdf",
+    "imageUrl": null
+   }
+  ]
+ },
+ "backfill-mhra-recalls-batch": {
+  "scanned": 40,
+  "done": false
+ },
+ "backfill-mhra-recalls": {
+  "count": 40,
+  "seconds": 2.024,
+  "categories": {
+   "medicines": 40
+  },
+  "sample": [
+   {
+    "id": "mhra:EL24A63",
+    "title": "Vyvgart 1000 mg solution for injection",
+    "publishedAt": "2024-12-19T00:00:00.000Z",
+    "categories": [
+     "medicines"
+    ],
+    "risk": "low",
+    "summary": "Argenx BV have informed MHRA that the Patient Information Leaflet (PIL) in the affected packs incorrectly contains reference to two subcutaneous injection sites",
+    "advice": "Patients should continue to take medicines from these batches as prescribed by your healthcare professional. This does not affect the quality of the product. An",
+    "products": [
+     {
+      "name": "Vyvgart 1000 mg solution for injection",
+      "barcode": null,
+      "batches": []
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/drug-device-alerts/class-4-medicines-notification-argenx-bv-vyvgart-1000-mg-solution-for-injection-el-24-a-slash-63",
+    "documentUrl": "https://assets.publishing.service.gov.uk/media/6762b80de6ff7c8a1fde9aaa/18.12.2024_-_EL24A63_ArgenX_BV_Vyvgart_1000mg.pdf",
+    "imageUrl": null
+   },
+   {
+    "id": "mhra:EL25A01",
+    "title": "Rabeprazole sodium 10mg and 20mg gastro-resistant tablets",
+    "publishedAt": "2024-01-09T00:00:00.000Z",
+    "categories": [
+     "medicines"
+    ],
+    "risk": "low",
+    "summary": "Bristol Laboratories Limited has informed the MHRA that the Patient Information Leaflet (PIL) in the batches in the table for Rabeprazole sodium 10mg and 20mg g",
+    "advice": "The quality of medicine has not been affected, therefore patients do not need to take any action. Patients should continue to take medicines from these batches ",
+    "products": [
+     {
+      "name": "Rabeprazole sodium 10mg and 20mg gastro-resistant tablets",
+      "barcode": null,
+      "batches": []
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/drug-device-alerts/class-4-medicines-notification-rabeprazole-sodium-10mg-and-20mg-gastro-resistant-tablets-el-25-a-slash-01",
+    "documentUrl": "https://assets.publishing.service.gov.uk/media/677fae01d721a08c006655e6/EL25A01_Bristol_Labs_rabeprazole_tablets1.pdf",
+    "imageUrl": null
+   },
+   {
+    "id": "mhra:EL25A02",
+    "title": "Irbesartan 150 mg and 300 mg film-coated tablets",
+    "publishedAt": "2025-01-13T00:00:00.000Z",
+    "categories": [
+     "medicines"
+    ],
+    "risk": "low",
+    "summary": "Jubilant Pharmaceuticals NV has informed the MHRA that the Patient information leaflet (PIL) in the cartons for the batches listed in this notification include ",
+    "advice": "Patients should continue to take medicines from the impacted batch as prescribed by your healthcare professional. This does not affect the quality of the produc",
+    "products": [
+     {
+      "name": "Irbesartan 150 mg and 300 mg film-coated tablets",
+      "barcode": null,
+      "batches": []
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/drug-device-alerts/class-4-medicines-notification-irbesartan-150-mg-and-300-mg-film-coated-tablets-el-25-a-slash-02",
+    "documentUrl": "https://assets.publishing.service.gov.uk/media/677fe9306f01ae28ab5c0585/EL_25_A02_Final.pdf",
+    "imageUrl": null
+   }
+  ]
+ },
+ "backfill-mhra-devices-batch": {
+  "scanned": 24,
+  "done": true
+ },
+ "backfill-mhra-devices": {
+  "count": 24,
+  "seconds": 1.311,
+  "categories": {
+   "medicines": 24,
+   "baby-children": 1
+  },
+  "sample": [
+   {
+    "id": "mhra:DSI2025001",
+    "title": "Suzhou Surgicare disposable Hysteroscopy Sheath– Recall due to withdrawn CE certificate, (DSI/2025/001)",
+    "publishedAt": "2025-03-19T00:00:00.000Z",
+    "categories": [
+     "medicines"
+    ],
+    "risk": null,
+    "summary": "The MHRA has become aware of Hysteroscopy Sheaths supplied in the UK market with a withdrawn CE certificate. Healthcare professionals and providers should immed",
+    "advice": "There is no advice for healthcare professionals to provide to patients regarding this DSI",
+    "products": [
+     {
+      "name": "Suzhou Surgicare disposable Hysteroscopy Sheath– Recall due to withdrawn CE certificate, (DSI/2025/001)",
+      "barcode": null,
+      "batches": []
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/drug-device-alerts/suzhou-surgicare-disposable-hysteroscopy-sheath-recall-due-to-withdrawn-ce-certificate-dsi-slash-2025-slash-001",
+    "documentUrl": "https://assets.publishing.service.gov.uk/media/67dab8b5594182179fe08839/DSI_2025_001.pdf",
+    "imageUrl": null
+   },
+   {
+    "id": "mhra:DSI2024006",
+    "title": "Philips Respironics BiPAP A series ventilators: alarm malfunction and risk of therapy interruptions in ventilators not intended for life-support, DSI/2024/006",
+    "publishedAt": "2024-08-28T00:00:00.000Z",
+    "categories": [
+     "medicines"
+    ],
+    "risk": null,
+    "summary": "Philips Respironics has issued a Field Safety Notice (FSN) relating to the Bilevel Positive Airway Pressure (BiPAP) A series ventilators. This relates to a Vent",
+    "products": [
+     {
+      "name": "Philips Respironics BiPAP A series ventilators",
+      "barcode": null,
+      "batches": []
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/drug-device-alerts/philips-respironics-bipap-a-series-ventilators-alarm-malfunction-and-risk-of-therapy-interruptions-in-ventilators-not-intended-for-life-support-dsi-slash-2024-slash-006",
+    "documentUrl": "https://assets.publishing.service.gov.uk/media/66cdf1bc4e046525fa39cf71/DSI_Philips_BiPAP_A_series_ventilators.pdf",
+    "imageUrl": null
+   },
+   {
+    "id": "mhra:DSI202502",
+    "title": "Aurum pre-filled syringes phased introduction of new 10ml CONNECT syringe barrel: Importance of selecting compatible needle-free connectors to minimise the risk of syringe blockage (DSI/2025/02)",
+    "publishedAt": "2025-07-01T00:00:00.000Z",
+    "categories": [
+     "medicines"
+    ],
+    "risk": null,
+    "summary": "Due to a phased introduction of the new 10ml CONNECT barrel design for the Aurum pre-filled syringes, the range of compatible needle free connectors (NFCs) diff",
+    "advice": "there is no related advice for healthcare professionals to provide to patients",
+    "products": [
+     {
+      "name": "Aurum pre-filled syringes phased introduction of new 10ml CONNECT syringe barrel",
+      "barcode": null,
+      "batches": []
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/drug-device-alerts/aurum-pre-filled-syringes-phased-introduction-of-new-10ml-connect-syringe-barrel-importance-of-selecting-compatible-needle-free-connectors-to-minimise-the-risk-of-syringe-blockage-dsi-slash-2025-slash-02",
+    "documentUrl": "https://assets.publishing.service.gov.uk/media/68a83ae9969253904d1557a0/Aurum_pre-filled_syringes_-_DSI_-_FINAL.pdf",
+    "imageUrl": null
+   }
+  ]
+ },
+ "backfill-mhra-fsn-batch": {
+  "scanned": 6,
+  "done": false
+ },
+ "backfill-mhra-fsn": {
+  "count": 0,
+  "seconds": 0.623,
+  "categories": {},
+  "sample": []
+ },
+ "backfill-vmd-batch": {
+  "scanned": 40,
+  "done": false
+ },
+ "backfill-vmd": {
+  "count": 10,
+  "seconds": 0.06,
+  "categories": {
+   "pets": 10
+  },
+  "sample": [
+   {
+    "id": "vmd:tu-400-mgml-suspension-for-injection-for-cattle-recall-alert",
+    "title": "Revozyn RTU 400 mg/ml Suspension for Injection for Cattle",
+    "publishedAt": "2025-03-25T16:23:24.000Z",
+    "categories": [
+     "pets"
+    ],
+    "risk": null,
+    "summary": "Dechra, on behalf of Marketing Authorisation Holder Eurovet Animal Health B.V., has initiated a Class II recall to the wholesaler level for the below mentioned ",
+    "advice": "Dechra is contacting wholesale dealers to examine inventory immediately and quarantine products subject to this recall. For further information regarding the re",
+    "products": [
+     {
+      "name": "Revozyn RTU 400 mg/ml Suspension for Injection for Cattle",
+      "barcode": null,
+      "batches": [
+       "24F042"
+      ]
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/government/news/revozyn-rtu-400-mgml-suspension-for-injection-for-cattle-recall-alert",
+    "documentUrl": null,
+    "imageUrl": null
+   },
+   {
+    "id": "vmd:nt-labs-methylene-blue-product-defect-recall-alert",
+    "title": "NT Labs Methylene Blue",
+    "publishedAt": "2025-04-08T08:34:44.000Z",
+    "categories": [
+     "pets"
+    ],
+    "risk": null,
+    "summary": "The composition stated on the bottle label & carton is incorrect.",
+    "advice": "This recall affects the below mentioned batches only: NT Labs is contacting wholesale dealers to examine inventory immediately and quarantine products subject t",
+    "products": [
+     {
+      "name": "Methylene Blue",
+      "barcode": null,
+      "batches": [
+       "21474",
+       "22055"
+      ]
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/government/news/nt-labs-methylene-blue-product-defect-recall-alert",
+    "documentUrl": null,
+    "imageUrl": null
+   },
+   {
+    "id": "vmd:efect-recall-alert-alamycin-la-injection-pen-strep-injection",
+    "title": "Alamycin LA Injection, Pen + Strep Injection",
+    "publishedAt": "2025-06-05T11:52:44.000Z",
+    "categories": [
+     "pets"
+    ],
+    "risk": null,
+    "summary": "Norbrook Laboratories Limited are initiating a Class III recall to wholesaler level as a precautionary measure.",
+    "advice": "This recall is for the below mentioned products and batches only: Norbrook Laboratories Limited is contacting wholesale dealers to examine inventory immediately",
+    "products": [
+     {
+      "name": "Alamycin LA Solution for Injection for Cattle, Sheep and Pigs 100ml (Vm 02000/ 4117)",
+      "barcode": null,
+      "batches": [
+       "4491-600C"
+      ]
+     },
+     {
+      "name": "Pen & Strep Suspension for Injection 100ml (Vm 02000/ 4100)",
+      "barcode": null,
+      "batches": [
+       "5033-51A"
+      ]
+     }
+    ],
+    "sourceUrl": "https://www.gov.uk/government/news/product-defect-recall-alert-alamycin-la-injection-pen-strep-injection",
+    "documentUrl": null,
+    "imageUrl": null
+   }
+  ]
+ },
+ "backfill-eu-batch": {
+  "scanned": 2,
+  "done": false
+ },
+ "backfill-eu": {
+  "count": 260,
+  "seconds": 4.157,
+  "categories": {
+   "cosmetics": 147,
+   "baby-children": 29,
+   "clothing": 7,
+   "other": 13,
+   "toys": 41,
+   "electrical": 24,
+   "home-furniture": 12,
+   "trades-tools": 5
+  },
+  "sample": [
+   {
+    "id": "eu:A12-03527-24",
+    "title": "Jimmy Choo Man (eau de toilette)",
+    "publishedAt": "2024-12-13T12:00:00.000Z",
+    "categories": [
+     "cosmetics"
+    ],
+    "risk": "serious",
+    "summary": "Reported as dangerous in the EU by Italy (chemical). According to the list of ingredients, the product contains 2-(4-tert-butylbenzyl) propionaldehyde (BMHCA), ",
+    "advice": "Action taken in the EU: Ban on the marketing of the product and any accompanying measures. If you have this product, stop using it and contact the seller. It ma",
+    "products": [
+     {
+      "name": "Jimmy Choo Man Eau de toilette",
+      "barcode": "3386460064132",
+      "batches": [
+       "08G08F310"
+      ],
+      "notes": "Model: CH005A03"
+     }
+    ],
+    "sourceUrl": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10013670",
+    "documentUrl": null,
+    "imageUrl": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/10939234"
+   },
+   {
+    "id": "eu:A12-03532-24",
+    "title": "roccobarocco tre (shower gel)",
+    "publishedAt": "2024-12-13T12:00:00.000Z",
+    "categories": [
+     "cosmetics"
+    ],
+    "risk": "serious",
+    "summary": "Reported as dangerous in the EU by Italy (chemical). According to the list of ingredients, the product contains 2-(4-tert-butylbenzyl) propionaldehyde (BMHCA), ",
+    "advice": "Action taken in the EU: Ban on the marketing of the product and any accompanying measures. If you have this product, stop using it and contact the seller. It ma",
+    "products": [
+     {
+      "name": "roccobarocco tre",
+      "barcode": "8011889092064",
+      "batches": [
+       "036110 5126310 1"
+      ],
+      "notes": "Model: 9206"
+     }
+    ],
+    "sourceUrl": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10013692",
+    "documentUrl": null,
+    "imageUrl": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/10939238"
+   },
+   {
+    "id": "eu:A12-03581-24",
+    "title": "Nivea Crema idratante intensiva (moisturising cream)",
+    "publishedAt": "2024-12-13T12:00:00.000Z",
+    "categories": [
+     "cosmetics"
+    ],
+    "risk": "serious",
+    "summary": "Reported as dangerous in the EU by Italy (chemical). According to the list of ingredients the product contains 2-(4-tert- butylbenzyl) propionaldehyde (BMHCA), ",
+    "advice": "Action taken in the EU: Ban on the marketing of the product and any accompanying measures. If you have this product, stop using it and contact the seller. It ma",
+    "products": [
+     {
+      "name": "Nivea Crema idratante intensiva",
+      "barcode": "4005800097546",
+      "batches": [
+       "60659176"
+      ],
+      "notes": "Model: 81201"
+     }
+    ],
+    "sourceUrl": "https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10013695",
+    "documentUrl": null,
+    "imageUrl": "https://ec.europa.eu/safety-gate-alerts/public/api/notification/image/10939240"
+   }
+  ]
+ }
+}
