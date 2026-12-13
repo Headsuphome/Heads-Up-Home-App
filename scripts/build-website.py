@@ -67,12 +67,15 @@ if RECEIPTS_LIVE:
                    "product before you add it: clear names match recalls better. The photo is read on your phone and deleted straight "
                    "after.</p>\n  ")
     PRIVACY_HISTORY = ", the recalls you've said you have and how you sorted them (your recall history, which stays on your phone)"
+    PRIVACY_MLKIT_NOTE = (" When you snap a receipt, Google's ML Kit text reader sends Google basic technical information, like your "
+                          "phone's model and how quickly it worked, but never the photo or its text (see the table below).")
 else:
     PRIVACY_CAMERA = ("If you choose to scan a barcode, the app uses your camera only to read it. Nothing is recorded or saved, and the "
                       "camera is never used at any other time.")
     PRIVACY_MLKIT_ROW = ""
     FAQ_RECEIPT = ""
     PRIVACY_HISTORY = ""
+    PRIVACY_MLKIT_NOTE = ""
 
 LOGO = """<svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
   <rect width="100" height="100" rx="22" fill="#0E1A2B"/>
@@ -450,7 +453,7 @@ PRIVACY = f"""
   <ul>
     <li>Your name, email address, phone number or postal address.</li>
     <li>Your location, contacts or photos.</li>
-    <li>Advertising IDs or analytics. The app has no adverts and no tracking.</li>
+    <li>Advertising IDs or analytics. The app has no adverts and no tracking.{PRIVACY_MLKIT_NOTE}</li>
     <li>{PRIVACY_PAYMENTS}</li>
   </ul>
 
