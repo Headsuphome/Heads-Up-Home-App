@@ -48,6 +48,17 @@ jobs:
           sudo -u postgres psql -d t10 -v ON_ERROR_STOP=1 -f supabase/migrations/0010_households.sql >> out-sql.log 2>&1 || echo "MIGRATION FAILED" >> out-sql.log
           sudo -u postgres psql -d t10 -v ON_ERROR_STOP=1 -f supabase/migrations/0010_households.sql >> out-sql.log 2>&1 || echo "MIGRATION RERUN FAILED" >> out-sql.log
           sudo -u postgres psql -d t10 -v ON_ERROR_STOP=1 -f scripts/sql-tests/0010_households_test.sql >> out-sql.log 2>&1 || echo "SQL TEST FAILED" >> out-sql.log
+          sudo -u postgres psql -q -c "create database t11" >> out-sql.log 2>&1 || true
+          sudo -u postgres psql -d t11 -v ON_ERROR_STOP=1 -f scripts/sql-tests/0010_setup.sql >> out-sql.log 2>&1 || echo "SQL SETUP FAILED" >> out-sql.log
+          sudo -u postgres psql -d t11 -v ON_ERROR_STOP=1 -f supabase/migrations/0010_households.sql >> out-sql.log 2>&1 || echo "MIGRATION FAILED" >> out-sql.log
+          sudo -u postgres psql -d t11 -v ON_ERROR_STOP=1 -f supabase/migrations/0011_household_pause.sql >> out-sql.log 2>&1 || echo "MIGRATION FAILED" >> out-sql.log
+          sudo -u postgres psql -d t11 -v ON_ERROR_STOP=1 -f supabase/migrations/0011_household_pause.sql >> out-sql.log 2>&1 || echo "MIGRATION RERUN FAILED" >> out-sql.log
+          sudo -u postgres psql -d t11 -v ON_ERROR_STOP=1 -f scripts/sql-tests/0011_household_pause_test.sql >> out-sql.log 2>&1 || echo "SQL TEST FAILED" >> out-sql.log
+          sudo -u postgres psql -q -c "create database t10b" >> out-sql.log 2>&1 || true
+          sudo -u postgres psql -d t10b -v ON_ERROR_STOP=1 -f scripts/sql-tests/0010_setup.sql >> out-sql.log 2>&1 || echo "SQL SETUP FAILED" >> out-sql.log
+          sudo -u postgres psql -d t10b -v ON_ERROR_STOP=1 -f supabase/migrations/0010_households.sql >> out-sql.log 2>&1 || echo "MIGRATION FAILED" >> out-sql.log
+          sudo -u postgres psql -d t10b -v ON_ERROR_STOP=1 -f supabase/migrations/0011_household_pause.sql >> out-sql.log 2>&1 || echo "MIGRATION FAILED" >> out-sql.log
+          sudo -u postgres psql -d t10b -v ON_ERROR_STOP=1 -f scripts/sql-tests/0010_households_test.sql >> out-sql.log 2>&1 || echo "SQL TEST FAILED" >> out-sql.log
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v1.46.3
