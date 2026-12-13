@@ -23,6 +23,7 @@ import ScanScreen from './src/screens/ScanScreen';
 import ReceiptScreen from './src/screens/ReceiptScreen';
 import RefundScreen from './src/screens/RefundScreen';
 import HistoryScreen from './src/screens/HistoryScreen';
+import SecondHandScreen from './src/screens/SecondHandScreen';
 import { flagFor, reopenFlag, sortFlag } from './src/refund';
 import WhyScreen from './src/screens/WhyScreen';
 import { alertPermission, deleteAccount, enableNotifications, ensureAccount, getSession, isExpoGo, refreshAlertRegistration, sendTestAlert, syncToAccount } from './src/account';
@@ -46,6 +47,7 @@ function Main() {
   const [receipt, setReceipt] = useState(false); // the receipt scanner (Premium)
   const [refundFor, setRefundFor] = useState(null); // recall id in the refund helper (Premium)
   const [history, setHistory] = useState(false); // the recall history (Premium)
+  const [secondhand, setSecondhand] = useState(false); // the second-hand checker (Premium)
   const [recalls, setRecalls] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -155,13 +157,14 @@ function Main() {
       if (receipt) { setReceipt(false); return true; }
       if (refundFor) { setRefundFor(null); return true; }
       if (history) { setHistory(false); return true; }
+      if (secondhand) { setSecondhand(false); return true; }
       if (why) { setWhy(false); return true; }
       if (open) { setOpen(null); return true; }
       if (tab !== 'home') { setTab('home'); return true; }
       return false;
     });
     return () => sub.remove();
-  }, [open, tab, premium, scan, why, receipt, refundFor, history]);
+  }, [open, tab, premium, scan, why, receipt, refundFor, history, secondhand]);
 
   const matches = useMemo(() => cupboardMatches(prefs.cupboard, recalls), [prefs.cupboard, recalls]);
   const recallsById = useMemo(() => Object.fromEntries(recalls.map((r) => [r.id, r])), [recalls]);
@@ -179,6 +182,13 @@ function Main() {
   const openHistory = useCallback(() => {
     if (isPremium(prefs)) setHistory(true); else openPremium(refundMessage);
   }, [prefs, openPremium]);
+  const openSecondhand = useCallback(() => {
+    if (isPremium(prefs)) setSecondhand(true);
+    else openPremium('The second-hand checker is part of Premium: check a pram, car seat, toy or charger for recalls before you buy it, with a list of what to look out for.');
+  }, [prefs, openPremium]);
+  const watchItem = useCallback((item) => {
+    update((p) => ({ cupboard: [{ id: newId(), dismissed: [], addedAt: new Date().toISOString(), ...item }, ...p.cupboard] }));
+  }, [update]);
   const addFromReceipt = useCallback((items) => {
     const at = new Date().toISOString();
     update((p) => ({ cupboard: [...items.map((item) => ({ id: newId(), dismissed: [], addedAt: at, ...item })), ...p.cupboard] }));
@@ -210,7 +220,7 @@ function Main() {
     setOpen(null);
   };
 
-  const shared = { recalls, prefs, update, matches, recallsById, openRecall, goTo, account, onEnableAlerts: enableAlerts, onTestAlert: testAlert, onDeleteData: deleteMyData, openPremium, openScan, openWhy, openReceipt, openRefund, openHistory };
+  const shared = { recalls, prefs, update, matches, recallsById, openRecall, goTo, account, onEnableAlerts: enableAlerts, onTestAlert: testAlert, onDeleteData: deleteMyData, openPremium, openScan, openWhy, openReceipt, openRefund, openHistory, openSecondhand };
 
   if (!ready) {
     return (
@@ -255,6 +265,14 @@ function Main() {
         onSorted={(id, outcome, amount) => { update((p) => sortFlag(p, id, outcome, amount)); setRefundFor(null); setHistory(true); }}
       />
     );
+  } else if (secondhand) {
+    screen = (
+      <SecondHandScreen
+        onClose={() => setSecondhand(false)}
+        openRecall={(r) => { setSecondhand(false); setOpen(r); }}
+        onWatch={watchItem}
+      />
+    );
   } else if (history) {
     screen = (
       <HistoryScreen
@@ -284,7 +302,7 @@ function Main() {
 
   // Full-screen pages (a recall, plans, scanner, "Why it matters") hide the tab bar, so keep
   // their bottom buttons clear of the phone's own navigation bar.
-  const showTabs = !open && !premium && !scan && !why && !receipt && !refundFor && !history;
+  const showTabs = !open && !premium && !scan && !why && !receipt && !refundFor && !history && !secondhand;
 
   return (
     <View style={[styles.root, { paddingTop: insets.top, paddingBottom: showTabs ? 0 : insets.bottom }]}>

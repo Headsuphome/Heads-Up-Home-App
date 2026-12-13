@@ -31,14 +31,14 @@ if PREMIUM_ON_SALE:
     PRIVACY_PAYMENTS = ("Payment details. Premium is paid for through Google Play, so Google takes the payment and we never see "
                         "your card details or your Google account. The app asks Google Play, on your phone, whether you have Premium, "
                         "and that answer stays on your phone.")
-    FAQ_PREMIUM_ADDS = ("An unlimited cupboard, receipt scanning, and a recall history with step-by-step refund help. Household "
-                        "sharing and a second-hand checker are on the way, and are added to Premium at no extra cost when they're ready.")
+    FAQ_PREMIUM_ADDS = ("An unlimited cupboard, receipt scanning, a recall history with step-by-step refund help, and a second-hand "
+                        "checker for prams, car seats, toys and chargers. Household sharing is on the way, at no extra cost.")
     FAQ_PRICE = (f"<h3>How much is Premium?</h3>\n  <p>{PREMIUM_PRICE}, paid through Google Play. The app shows the exact price "
                  "before you confirm. Changed phone? Sign in to Google Play with the same account, then tap "
                  "<strong>Restore your purchase</strong> on the Premium page.</p>\n  ")
     FAQ_MANAGE = f"To change or cancel a subscription, go to Google Play ({MANAGE_STEPS})."
-    TERMS_INCLUDES = ("At the moment it's an unlimited cupboard, receipt scanning and a recall history with refund help. Features "
-                      "marked \"Coming soon\" are added at no extra cost when they're ready.")
+    TERMS_INCLUDES = ("At the moment it's an unlimited cupboard, receipt scanning, a recall history with refund help and a "
+                      "second-hand checker. Features marked \"Coming soon\" are added at no extra cost when they're ready.")
     TERMS_BUYING = ("<strong>You buy Premium in the app through Google Play</strong>, monthly or yearly (or through the App Store on an "
                     "iPhone, once that's available). The price, how often you pay and the renewal terms are shown before you confirm. "
                     "If the price ever changes, Google Play tells you before it applies, and you can cancel.")

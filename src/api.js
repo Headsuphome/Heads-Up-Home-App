@@ -82,6 +82,22 @@ export async function searchAllRecalls(query, limit = 50) {
   return rows.map(fromRow);
 }
 
+/**
+ * Every recall we hold (UK and EU, up to two years back) that mentions all of these words
+ * anywhere in its title, products or businesses. Words are letters and numbers only.
+ */
+export async function searchAllWords(words, limit = 60) {
+  const clean = (words || []).map((w) => String(w).toLowerCase().replace(/[^a-z0-9]/g, '')).filter((w) => w.length >= 2).slice(0, 4);
+  if (!clean.length) return [];
+  const filter = `(${clean.map((w) => `search_text.ilike.*${w}*`).join(',')})`;
+  const query = (fields) => `recalls?select=${encodeURIComponent(fields)}&and=${encodeURIComponent(filter)}&order=published_at.desc&limit=${limit}`;
+  try {
+    return (await get(query(FIELDS))).map(fromRow);
+  } catch (e) {
+    return (await get(query(BASIC_FIELDS))).map(fromRow);
+  }
+}
+
 /** Every recall we hold that lists this barcode, newest first. */
 export async function recallsForBarcode(code) {
   const variants = barcodeVariants(code);

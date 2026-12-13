@@ -6,7 +6,7 @@ import { EmptyState, RecallCard, SectionLabel } from '../components';
 import { CATEGORIES, categoryLabel, isUkRecall, searchRecalls } from '../logic';
 import { searchAllRecalls } from '../api';
 
-export default function BrowseScreen({ recalls, openRecall, openScan }) {
+export default function BrowseScreen({ recalls, openRecall, openScan, openSecondhand, prefs }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState(null);
   const [remote, setRemote] = useState([]);
@@ -73,6 +73,17 @@ export default function BrowseScreen({ recalls, openRecall, openScan }) {
         </Pressable>
       ) : null}
 
+      {!showingResults && openSecondhand ? (
+        <Pressable onPress={openSecondhand} accessibilityRole="button" style={styles.secondhand}>
+          <View style={styles.secondhandIcon}><Ionicons name="shield-checkmark-outline" size={22} color={colors.accent} /></View>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={styles.secondhandTitle}>Buying second-hand?</Text>
+            <Text style={styles.secondhandText}>Check a pram, car seat, toy or charger for recalls first</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+        </Pressable>
+      ) : null}
+
       {!showingResults ? (
         <View>
           <SectionLabel>Categories</SectionLabel>
@@ -124,6 +135,10 @@ export default function BrowseScreen({ recalls, openRecall, openScan }) {
 }
 
 const styles = StyleSheet.create({
+  secondhand: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.line, padding: 12 },
+  secondhandIcon: { width: 44, height: 44, borderRadius: 12, backgroundColor: colors.accentSoft, alignItems: 'center', justifyContent: 'center' },
+  secondhandTitle: { fontSize: 15, fontWeight: '700', color: colors.ink },
+  secondhandText: { fontSize: 13, color: colors.muted },
   scanButton: { paddingLeft: 6, paddingVertical: 4 },
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 50, paddingHorizontal: 14, borderRadius: 14, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.lineStrong },
   searchInput: { flex: 1, fontSize: 16, color: colors.ink, paddingVertical: 0 },
