@@ -5,10 +5,11 @@ import { colors, radius, space, type } from '../theme';
 import { Button } from '../components';
 import { FAMILY_POINTS } from '../plans';
 import { createHousehold, joinHousehold, leaveHousehold, removeHouseholdMember } from '../account';
-import { HOUSEHOLD_LIMIT, cleanCode, householdError, inviteMessage, membersLine, showCode } from '../household';
+import { HOUSEHOLD_LIMIT, WARNING_DAYS, cleanCode, householdError, inviteMessage, membersLine, sharingNotice, sharingState, showCode } from '../household';
 
 // Household sharing (Premium): share one cupboard with up to 6 people. Starting a household needs
-// Premium; anyone can join with its code, and gets Premium while the household has it.
+// Premium; anyone can join with its code, and gets Premium while the household has it. If the
+// Premium paying for it ends, sharing carries on for 7 days, then pauses until it's renewed.
 
 function Field({ label, value, onChange, placeholder, autoCapitalize = 'words', maxLength }) {
   return (
@@ -85,6 +86,8 @@ export default function HouseholdScreen({ household, premium, alertsOn, onChange
   };
 
   const members = (household && household.members) || [];
+  const state = sharingState(household);
+  const notice = sharingNotice(household);
 
   return (
     <View style={{ flex: 1 }}>
@@ -105,10 +108,21 @@ export default function HouseholdScreen({ household, premium, alertsOn, onChange
               <Text style={styles.codeHelp}>
                 {`${membersLine(household)}. Up to ${HOUSEHOLD_LIMIT} people can share one cupboard.`}
               </Text>
-              {members.length < HOUSEHOLD_LIMIT ? <Button label="Invite someone" icon="share-social-outline" onPress={invite} /> : null}
+              {members.length < HOUSEHOLD_LIMIT && state !== 'paused' ? <Button label="Invite someone" icon="share-social-outline" onPress={invite} /> : null}
             </View>
 
-            {household.premium ? (
+            {notice ? (
+              <View style={styles.warn} accessibilityRole="summary">
+                <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+                  <Ionicons name={state === 'paused' ? 'pause-circle' : 'time-outline'} size={20} color={colors.accentInk} />
+                  <Text style={[styles.cardTitle, { flex: 1, fontSize: 16 }]}>{notice.title}</Text>
+                </View>
+                <Text style={[type.body, { lineHeight: 21 }]}>{notice.text}</Text>
+                {notice.renew ? (
+                  <Button label="Renew Premium" icon="sparkles-outline" onPress={() => openPremium('Renew Premium to keep sharing your cupboard with your household. One subscription covers up to 6 people.')} />
+                ) : null}
+              </View>
+            ) : household.premium ? (
               <View style={styles.good}>
                 <Ionicons name="sparkles" size={18} color={colors.okInk} />
                 <Text style={[type.body, { flex: 1, color: colors.okInk }]}>
@@ -148,6 +162,7 @@ export default function HouseholdScreen({ household, premium, alertsOn, onChange
 
             <Text style={[type.small, { lineHeight: 19 }]}>
               Everyone sees the items everyone adds, and gets alerts about them. Each person can only remove their own items. Allergy and category choices stay your own.
+              {` If the Premium paying for the household ends, sharing carries on for ${WARNING_DAYS} days, then everyone goes back to their own cupboard and alerts until it's renewed.`}
             </Text>
             {note ? <Text style={[type.small, { color: colors.accentInk }]}>{note}</Text> : null}
             {busy === 'leave' ? <ActivityIndicator color={colors.accent} /> : (
@@ -206,6 +221,7 @@ const styles = StyleSheet.create({
   codeLabel: { color: '#CBD5E1', fontSize: 13, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.8 },
   code: { color: '#FFFFFF', fontSize: 40, fontWeight: '800', letterSpacing: 6 },
   codeHelp: { color: '#CBD5E1', fontSize: 14, lineHeight: 20 },
+  warn: { padding: space.lg, gap: space.md, borderRadius: radius.lg, backgroundColor: colors.accentSoft, borderWidth: 1, borderColor: colors.line },
   good: { flexDirection: 'row', gap: 10, alignItems: 'center', padding: 14, borderRadius: radius.md, backgroundColor: colors.okSoft },
   card: { backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.line, padding: space.lg, gap: space.md },
   cardTitle: { fontSize: 17, fontWeight: '700', color: colors.ink },

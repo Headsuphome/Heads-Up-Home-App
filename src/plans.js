@@ -91,12 +91,16 @@ export function trialDaysLeft(prefs, now = new Date()) {
 
 /** The plan the person can use right now. */
 /** Whether this person gets Premium through a household someone else pays for. */
-export const householdPremium = (prefs) => !!(prefs && prefs.household && prefs.household.premium && !prefs.household.isOwner);
+export function householdPremium(prefs, now = new Date()) {
+  const h = prefs && prefs.household;
+  if (!h || !h.premium || h.isOwner) return false;
+  return !h.endsAt || !(new Date(h.endsAt) <= now); // stops once sharing has paused
+}
 
 export function currentPlan(prefs, now = new Date()) {
   if (prefs.plan === 'trade') return 'trade';
   if (prefs.plan === 'premium') return 'premium';
-  if (householdPremium(prefs)) return 'premium';
+  if (householdPremium(prefs, now)) return 'premium';
   return trialDaysLeft(prefs, now) > 0 ? 'premium' : 'free';
 }
 
@@ -121,7 +125,7 @@ export function planLabel(prefs, now = new Date()) {
   const plan = currentPlan(prefs, now);
   if (plan === 'trade') return 'Trade';
   if (prefs.plan === 'premium') return 'Premium';
-  if (householdPremium(prefs)) return 'Premium · household';
+  if (householdPremium(prefs, now)) return 'Premium · household';
   const days = trialDaysLeft(prefs, now);
   if (days > 0) return `Premium trial · ${days} ${days === 1 ? 'day' : 'days'} left`;
   return 'Free';

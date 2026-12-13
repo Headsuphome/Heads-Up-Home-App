@@ -23,6 +23,7 @@ export const DEFAULT_PREFS = {
   history: [],         // recalls they've sorted, and how (kept on the phone only)
   household: null,     // { code, isOwner, premium, members } when sharing a cupboard
   sharedDismissed: {}, // "not mine" answers for household items, by item id
+  householdNoticeSeen: null, // the last "sharing ends / paused" message shown, so it shows once
 };
 
 export function usePrefs() {

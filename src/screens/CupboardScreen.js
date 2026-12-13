@@ -6,7 +6,7 @@ import { Button, EmptyState, SectionLabel } from '../components';
 import { newId } from '../storage';
 import { FREE_CUPBOARD_LIMIT, canAddToCupboard, isPremium } from '../plans';
 import { historyTotals, pounds, sortFlag } from '../refund';
-import { membersLine } from '../household';
+import { householdLine } from '../household';
 
 export default function CupboardScreen({ prefs, update, matches, recallsById, openRecall, openPremium, openScan, openReceipt, openRefund, openHistory, openHousehold, sharedItems = [] }) {
   const [adding, setAdding] = useState(false);
@@ -213,7 +213,7 @@ export default function CupboardScreen({ prefs, update, matches, recallsById, op
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={styles.rowTitle}>{household ? 'Your household' : 'Share with your household'}</Text>
             <Text style={styles.rowMeta}>
-              {household ? membersLine(household) : premium ? 'Share one cupboard with up to 6 people' : 'Join a household, or start one with Premium'}
+              {household ? householdLine(household) : premium ? 'Share one cupboard with up to 6 people' : 'Join a household, or start one with Premium'}
             </Text>
           </View>
           <Ionicons name="chevron-forward" size={18} color={colors.muted} />

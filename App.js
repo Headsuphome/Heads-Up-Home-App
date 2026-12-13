@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, AppState, BackHandler, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -25,7 +25,7 @@ import RefundScreen from './src/screens/RefundScreen';
 import HistoryScreen from './src/screens/HistoryScreen';
 import SecondHandScreen from './src/screens/SecondHandScreen';
 import HouseholdScreen from './src/screens/HouseholdScreen';
-import { sharedItemsFrom } from './src/household';
+import { sharedItemsFrom, sharingNotice } from './src/household';
 import { flagFor, reopenFlag, sortFlag } from './src/refund';
 import WhyScreen from './src/screens/WhyScreen';
 import { alertPermission, deleteAccount, enableNotifications, ensureAccount, getSession, householdItems, isExpoGo, myHousehold, refreshAlertRegistration, sendTestAlert, setHouseholdPremium, syncToAccount } from './src/account';
@@ -113,16 +113,21 @@ function Main() {
     return () => sub.remove();
   }, [ready, account.status, refreshHousehold]);
 
-  // The person who started a household keeps the server told whether they have Premium,
-  // so everyone in it gets Premium too.
+  // The person who started a household keeps the server told whether they have Premium, so
+  // everyone in it gets Premium and shares the cupboard. Each "yes" counts for 30 days, so it's
+  // re-confirmed at least twice a day while the app is used; a "no" starts the 7 days' warning.
   const premiumNow = isPremium(prefs);
+  const lastReport = useRef({ value: null, at: 0 });
   useEffect(() => {
     const h = prefs.household;
-    if (!h || !h.isOwner || h.premium === premiumNow) return;
+    if (!h || !h.isOwner) return;
+    const last = lastReport.current;
+    if (last.value === premiumNow && Date.now() - last.at < 12 * 60 * 60 * 1000) return;
+    lastReport.current = { value: premiumNow, at: Date.now() };
     setHouseholdPremium(premiumNow)
-      .then(() => update((p) => (p.household ? { household: { ...p.household, premium: premiumNow } } : {})))
-      .catch(() => {});
-  }, [prefs.household, premiumNow, update]);
+      .then(() => refreshHousehold())
+      .catch(() => { lastReport.current = { value: null, at: 0 }; });
+  }, [prefs.household, premiumNow, refreshHousehold]);
 
   // Paid Premium comes from Google Play: check when the app opens (and at most hourly when
   // it comes back to the front), and switch it on the moment a purchase goes through.
@@ -232,6 +237,18 @@ function Main() {
     if (isPremium(prefs)) setSecondhand(true);
     else openPremium('The second-hand checker is part of Premium: check a pram, car seat, toy or charger for recalls before you buy it, with a list of what to look out for.');
   }, [prefs, openPremium]);
+  // When the Premium paying for the household ends: say so once, when the 7 days' warning
+  // starts and again when sharing pauses. The person who pays can renew from here.
+  useEffect(() => {
+    if (!ready || !prefs.onboarded) return;
+    const notice = sharingNotice(prefs.household);
+    if (!notice || prefs.householdNoticeSeen === notice.key) return;
+    update({ householdNoticeSeen: notice.key });
+    Alert.alert(notice.title, notice.text, notice.renew
+      ? [{ text: 'Not now', style: 'cancel' }, { text: 'Renew Premium', onPress: () => openPremium('Renew Premium to keep sharing your cupboard with your household. One subscription covers up to 6 people.') }]
+      : [{ text: 'OK' }]);
+  }, [ready, prefs.onboarded, prefs.household, prefs.householdNoticeSeen, update, openPremium]);
+
   const watchItem = useCallback((item) => {
     update((p) => ({ cupboard: [{ id: newId(), dismissed: [], addedAt: new Date().toISOString(), ...item }, ...p.cupboard] }));
   }, [update]);

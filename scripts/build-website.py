@@ -39,7 +39,9 @@ if PREMIUM_ON_SALE:
                  "<strong>Restore your purchase</strong> on the Premium page.</p>\n  ")
     FAQ_MANAGE = f"To change or cancel a subscription, go to Google Play ({MANAGE_STEPS})."
     TERMS_INCLUDES = ("At the moment it's an unlimited cupboard, receipt scanning, a recall history with refund help, a "
-                      "second-hand checker and household sharing for up to 6 people. New features are added at no extra cost.")
+                      "second-hand checker and household sharing for up to 6 people. New features are added at no extra cost. "
+                      "If the Premium paying for a household ends, the household keeps sharing for 7 days, then each person goes "
+                      "back to their own cupboard and alerts until it's renewed.")
     TERMS_BUYING = ("<strong>You buy Premium in the app through Google Play</strong>, monthly or yearly (or through the App Store on an "
                     "iPhone, once that's available). The price, how often you pay and the renewal terms are shown before you confirm. "
                     "If the price ever changes, Google Play tells you before it applies, and you can cancel.")
@@ -69,7 +71,7 @@ if RECEIPTS_LIVE:
                    "after.</p>\n  ")
     PRIVACY_HISTORY = ", the recalls you've said you have and how you sorted them (your recall history, which stays on your phone)"
     PRIVACY_HOUSEHOLD_ROW = ("      <tr><td>If you start or join a household: which household you're in, the name you give it, and whether the "
-                             "person who started it has Premium</td><td>Sharing your cupboard with the people in your household: they see your "
+                             "person who started it has Premium (and when that was last checked)</td><td>Sharing your cupboard with the people in your household: they see your "
                              "name and the items in your cupboard, and get alerts about them. Your allergy and category choices stay private. "
                              "Leaving the household, or deleting your data, removes you from it.</td></tr>\n")
     PRIVACY_MLKIT_NOTE = (" When you snap a receipt, Google's ML Kit text reader sends Google basic technical information, like your "
