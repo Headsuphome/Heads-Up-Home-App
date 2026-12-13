@@ -214,7 +214,7 @@ export default function PremiumScreen({ prefs, update, onClose, reason }) {
               </View>
             ))}
           </View>
-          <Text style={[type.small, { lineHeight: 19 }]}>Features marked "Coming soon" are added to Premium as they're ready, at no extra cost.</Text>
+          <Text style={[type.small, { lineHeight: 19 }]}>New features are added to Premium as they're ready, at no extra cost.</Text>
         </View>
 
         <View style={{ gap: space.sm }}>
@@ -223,7 +223,6 @@ export default function PremiumScreen({ prefs, update, onClose, reason }) {
             <View style={styles.benefitTop}>
               <Ionicons name="home" size={22} color={colors.accent} />
               <Text style={[styles.benefitTitle, { flex: 1 }]}>One Premium, the whole household</Text>
-              <SoonTag />
             </View>
             <View style={{ gap: 8 }}>
               {FAMILY_POINTS.map((t) => <Tick key={t} text={t} />)}

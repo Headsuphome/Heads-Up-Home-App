@@ -6,16 +6,19 @@ import { Button, EmptyState, SectionLabel } from '../components';
 import { newId } from '../storage';
 import { FREE_CUPBOARD_LIMIT, canAddToCupboard, isPremium } from '../plans';
 import { historyTotals, pounds, sortFlag } from '../refund';
+import { membersLine } from '../household';
 
-export default function CupboardScreen({ prefs, update, matches, recallsById, openRecall, openPremium, openScan, openReceipt, openRefund, openHistory }) {
+export default function CupboardScreen({ prefs, update, matches, recallsById, openRecall, openPremium, openScan, openReceipt, openRefund, openHistory, openHousehold, sharedItems = [] }) {
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState('');
   const [brand, setBrand] = useState('');
 
   const matchByItem = {};
   for (const m of matches) if (!matchByItem[m.item.id]) matchByItem[m.item.id] = m;
-  const needs = prefs.cupboard.filter((i) => matchByItem[i.id]);
+  const needs = [...prefs.cupboard, ...sharedItems].filter((i) => matchByItem[i.id]);
   const clear = prefs.cupboard.filter((i) => !matchByItem[i.id]);
+  const sharedClear = sharedItems.filter((i) => !matchByItem[i.id]);
+  const household = prefs.household;
   const flagged = (prefs.flagged || []).filter((f) => recallsById[f.recallId] || f.title);
 
   const premium = isPremium(prefs);
@@ -150,6 +153,7 @@ export default function CupboardScreen({ prefs, update, matches, recallsById, op
                   </View>
                   <View style={{ flex: 1, gap: 2 }}>
                     <Text style={styles.rowTitle}>{item.name}</Text>
+                    {item.shared ? <Text style={styles.rowMeta}>{`Added by ${item.addedBy}`}</Text> : null}
                     <Text style={[styles.rowMeta, { color: colors.accentInk, fontWeight: '600' }]}>
                       {m.confidence === 'barcode' ? 'Recalled · see what to do' : 'Possible recall · check batch code'}
                     </Text>
@@ -180,10 +184,41 @@ export default function CupboardScreen({ prefs, update, matches, recallsById, op
               </View>
             ))}
           </View>
-        ) : needs.length ? null : (
+        ) : needs.length || sharedClear.length ? null : (
           <EmptyState icon="file-tray-outline" title="Your cupboard is empty" body="Add things you've bought, like baby food, chargers or toys. If any of them is recalled, it'll show up here and on your home screen." />
         )}
       </View>
+
+      {sharedClear.length ? (
+        <View>
+          <SectionLabel>From your household</SectionLabel>
+          <View style={styles.list}>
+            {sharedClear.map((item, i) => (
+              <View key={item.id} style={[styles.row, i > 0 && styles.rowDivider]}>
+                <View style={styles.dot} />
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.rowTitle}>{item.name}</Text>
+                  <Text style={styles.rowMeta}>{[item.brand, `Added by ${item.addedBy}`].filter(Boolean).join(' · ')}</Text>
+                </View>
+                <Text style={styles.okText}>No recalls</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+      ) : null}
+
+      {openHousehold ? (
+        <Pressable onPress={openHousehold} accessibilityRole="button" style={styles.historyRow}>
+          <View style={styles.historyIcon}><Ionicons name="people-outline" size={22} color={colors.accent} /></View>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={styles.rowTitle}>{household ? 'Your household' : 'Share with your household'}</Text>
+            <Text style={styles.rowMeta}>
+              {household ? membersLine(household) : premium ? 'Share one cupboard with up to 6 people' : 'Join a household, or start one with Premium'}
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+        </Pressable>
+      ) : null}
     </ScrollView>
   );
 }

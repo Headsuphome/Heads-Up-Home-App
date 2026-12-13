@@ -21,6 +21,8 @@ export const DEFAULT_PREFS = {
   joinedAt: null,      // when this person finished the welcome screens (for "Your Heads Up Home" stats)
   flagged: [],         // recalls the person said they have, still to sort out
   history: [],         // recalls they've sorted, and how (kept on the phone only)
+  household: null,     // { code, isOwner, premium, members } when sharing a cupboard
+  sharedDismissed: {}, // "not mine" answers for household items, by item id
 };
 
 export function usePrefs() {

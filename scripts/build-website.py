@@ -31,14 +31,15 @@ if PREMIUM_ON_SALE:
     PRIVACY_PAYMENTS = ("Payment details. Premium is paid for through Google Play, so Google takes the payment and we never see "
                         "your card details or your Google account. The app asks Google Play, on your phone, whether you have Premium, "
                         "and that answer stays on your phone.")
-    FAQ_PREMIUM_ADDS = ("An unlimited cupboard, receipt scanning, a recall history with step-by-step refund help, and a second-hand "
-                        "checker for prams, car seats, toys and chargers. Household sharing is on the way, at no extra cost.")
+    FAQ_PREMIUM_ADDS = ("An unlimited cupboard, receipt scanning, a recall history with step-by-step refund help, a second-hand "
+                        "checker for prams, car seats, toys and chargers, and household sharing: one Premium covers up to 6 people "
+                        "who share a cupboard.")
     FAQ_PRICE = (f"<h3>How much is Premium?</h3>\n  <p>{PREMIUM_PRICE}, paid through Google Play. The app shows the exact price "
                  "before you confirm. Changed phone? Sign in to Google Play with the same account, then tap "
                  "<strong>Restore your purchase</strong> on the Premium page.</p>\n  ")
     FAQ_MANAGE = f"To change or cancel a subscription, go to Google Play ({MANAGE_STEPS})."
-    TERMS_INCLUDES = ("At the moment it's an unlimited cupboard, receipt scanning, a recall history with refund help and a "
-                      "second-hand checker. Features marked \"Coming soon\" are added at no extra cost when they're ready.")
+    TERMS_INCLUDES = ("At the moment it's an unlimited cupboard, receipt scanning, a recall history with refund help, a "
+                      "second-hand checker and household sharing for up to 6 people. New features are added at no extra cost.")
     TERMS_BUYING = ("<strong>You buy Premium in the app through Google Play</strong>, monthly or yearly (or through the App Store on an "
                     "iPhone, once that's available). The price, how often you pay and the renewal terms are shown before you confirm. "
                     "If the price ever changes, Google Play tells you before it applies, and you can cancel.")
@@ -67,6 +68,10 @@ if RECEIPTS_LIVE:
                    "product before you add it: clear names match recalls better. The photo is read on your phone and deleted straight "
                    "after.</p>\n  ")
     PRIVACY_HISTORY = ", the recalls you've said you have and how you sorted them (your recall history, which stays on your phone)"
+    PRIVACY_HOUSEHOLD_ROW = ("      <tr><td>If you start or join a household: which household you're in, the name you give it, and whether the "
+                             "person who started it has Premium</td><td>Sharing your cupboard with the people in your household: they see your "
+                             "name and the items in your cupboard, and get alerts about them. Your allergy and category choices stay private. "
+                             "Leaving the household, or deleting your data, removes you from it.</td></tr>\n")
     PRIVACY_MLKIT_NOTE = (" When you snap a receipt, Google's ML Kit text reader sends Google basic technical information, like your "
                           "phone's model and how quickly it worked, but never the photo or its text (see the table below).")
 else:
@@ -76,6 +81,7 @@ else:
     FAQ_RECEIPT = ""
     PRIVACY_HISTORY = ""
     PRIVACY_MLKIT_NOTE = ""
+    PRIVACY_HOUSEHOLD_ROW = ""
 
 LOGO = """<svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
   <rect width="100" height="100" rx="22" fill="#0E1A2B"/>
@@ -435,7 +441,7 @@ PRIVACY = f"""
       <tr><td>Your cupboard: the product names, brands and barcodes you add, and any recalls you've marked as "Not mine"</td><td>Checking each new recall against the things you own, and not alerting you again about something you've ruled out.</td></tr>
       <tr><td>Your phone's alert address (a code that lets notifications reach this phone) and whether it's an Android phone or an iPhone</td><td>Sending alerts to your phone.</td></tr>
       <tr><td>Your alert history: which recalls we've alerted you about, and why</td><td>Making sure you never get the same alert twice, and sending daily summaries.</td></tr>
-    </tbody>
+{PRIVACY_HOUSEHOLD_ROW}    </tbody>
   </table>
   <p>Changes you make in the app are copied to your account a moment later. If you remove an allergen or a cupboard item, it's removed from your account too.</p>
 

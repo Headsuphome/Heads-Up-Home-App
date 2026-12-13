@@ -26,7 +26,7 @@ export const PREMIUM_BENEFITS = [
   { icon: 'receipt', title: 'Receipt scanning', text: 'Snap a shopping receipt to add everything you bought in one go. Read on your phone, never uploaded.', ready: true },
   { icon: 'time', title: 'Recall history and refund helper', text: 'Clear steps to get your money back for each recall, a ready-written message for the shop, and a record of what you\'ve sorted.', ready: true },
   { icon: 'shield-checkmark', title: 'Second-hand checker', text: 'Check a pram, car seat, toy or charger for recalls before you buy it second-hand, with what to look out for.', ready: true },
-  { icon: 'people', title: 'Household sharing', text: 'One Premium for the whole family. Share your cupboard so everyone hears about a recall, wherever they are.', ready: false },
+  { icon: 'people', title: 'Household sharing', text: 'One Premium for up to 6 people. Share your cupboard so everyone hears about a recall, wherever they are.', ready: true },
   { icon: 'heart', title: 'Support an independent UK app', text: 'Your subscription keeps safety alerts free for everyone.', ready: true },
 ];
 
@@ -36,7 +36,7 @@ export const FAMILY_POINTS = [
   'Share one cupboard, so each item only needs adding once',
   'Everyone gets recall alerts on their own phone',
   'Each person keeps their own allergy and category choices',
-  'One subscription covers the whole household',
+  'One subscription covers up to 6 people',
 ];
 
 /** `ready` false means "coming soon": shown honestly in the plan list. */
@@ -63,7 +63,7 @@ export const PLANS = [
       { text: 'Everything in Free', ready: true },
       { text: 'Unlimited cupboard', ready: true },
       { text: 'Receipt scanning', ready: true },
-      { text: 'Household sharing for the whole family', ready: false },
+      { text: 'Household sharing for the whole family', ready: true },
       { text: 'Recall history and refund helper', ready: true },
       { text: 'Second-hand checker for prams, car seats and toys', ready: true },
     ],
@@ -90,9 +90,13 @@ export function trialDaysLeft(prefs, now = new Date()) {
 }
 
 /** The plan the person can use right now. */
+/** Whether this person gets Premium through a household someone else pays for. */
+export const householdPremium = (prefs) => !!(prefs && prefs.household && prefs.household.premium && !prefs.household.isOwner);
+
 export function currentPlan(prefs, now = new Date()) {
   if (prefs.plan === 'trade') return 'trade';
   if (prefs.plan === 'premium') return 'premium';
+  if (householdPremium(prefs)) return 'premium';
   return trialDaysLeft(prefs, now) > 0 ? 'premium' : 'free';
 }
 
@@ -117,6 +121,7 @@ export function planLabel(prefs, now = new Date()) {
   const plan = currentPlan(prefs, now);
   if (plan === 'trade') return 'Trade';
   if (prefs.plan === 'premium') return 'Premium';
+  if (householdPremium(prefs)) return 'Premium · household';
   const days = trialDaysLeft(prefs, now);
   if (days > 0) return `Premium trial · ${days} ${days === 1 ? 'day' : 'days'} left`;
   return 'Free';

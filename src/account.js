@@ -223,3 +223,62 @@ export async function sendTestAlert(recallId) {
     trigger: null,
   });
 }
+
+// ───────────── Household sharing (Premium) ─────────────
+// A household shares one cupboard: everyone sees the items everyone adds and gets alerts about
+// them. The server keeps who's in which household; these call its household functions.
+
+async function rpc(session, fn, args = {}) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+    method: 'POST',
+    headers: {
+      apikey: SUPABASE_KEY,
+      Authorization: `Bearer ${session.accessToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(args),
+  });
+  const text = await res.text();
+  let json = null;
+  try { json = text ? JSON.parse(text) : null; } catch (e) { json = null; }
+  if (!res.ok) {
+    const err = new Error((json && json.message) || `error ${res.status}`);
+    err.code = json && json.message;
+    throw err;
+  }
+  return json;
+}
+
+async function asMe(fn, args) {
+  const session = await ensureAccount();
+  return rpc(session, fn, args);
+}
+
+/** This person's household ({ code, isOwner, premium, members }), or null. Null without an account. */
+export async function myHousehold() {
+  const session = await getSession();
+  return session ? rpc(session, 'my_household') : null;
+}
+
+/** Starts a household (creating the account if needed). Returns its join code. */
+export const createHousehold = (name) => asMe('create_household', { p_name: name });
+export const joinHousehold = (code, name) => asMe('join_household', { p_code: code, p_name: name });
+export const leaveHousehold = () => asMe('leave_household');
+export const removeHouseholdMember = (userId) => asMe('remove_household_member', { p_user_id: userId });
+
+/** Called by the app of the person who started the household, so members get Premium too. */
+export async function setHouseholdPremium(premium) {
+  const session = await getSession();
+  if (session) await rpc(session, 'set_household_premium', { p_premium: !!premium });
+}
+
+/** The cupboard items the rest of the household has added (read only). */
+export async function householdItems() {
+  const session = await getSession();
+  if (!session) return [];
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/cupboard_items?select=id,user_id,name,brand,barcode&user_id=neq.${session.userId}&order=created_at.desc&limit=500`, {
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${session.accessToken}` },
+  });
+  if (!res.ok) throw new Error(`Couldn't load household items (${res.status})`);
+  return res.json();
+}

@@ -24,9 +24,11 @@ import ReceiptScreen from './src/screens/ReceiptScreen';
 import RefundScreen from './src/screens/RefundScreen';
 import HistoryScreen from './src/screens/HistoryScreen';
 import SecondHandScreen from './src/screens/SecondHandScreen';
+import HouseholdScreen from './src/screens/HouseholdScreen';
+import { sharedItemsFrom } from './src/household';
 import { flagFor, reopenFlag, sortFlag } from './src/refund';
 import WhyScreen from './src/screens/WhyScreen';
-import { alertPermission, deleteAccount, enableNotifications, ensureAccount, getSession, isExpoGo, refreshAlertRegistration, sendTestAlert, syncToAccount } from './src/account';
+import { alertPermission, deleteAccount, enableNotifications, ensureAccount, getSession, householdItems, isExpoGo, myHousehold, refreshAlertRegistration, sendTestAlert, setHouseholdPremium, syncToAccount } from './src/account';
 
 const TABS = [
   { key: 'home', label: 'Home', icon: 'home' },
@@ -48,6 +50,8 @@ function Main() {
   const [refundFor, setRefundFor] = useState(null); // recall id in the refund helper (Premium)
   const [history, setHistory] = useState(false); // the recall history (Premium)
   const [secondhand, setSecondhand] = useState(false); // the second-hand checker (Premium)
+  const [householdOpen, setHouseholdOpen] = useState(false); // household sharing
+  const [sharedRows, setSharedRows] = useState([]); // cupboard items the rest of the household added
   const [recalls, setRecalls] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -83,6 +87,42 @@ function Main() {
     const timer = setTimeout(() => { syncToAccount(prefs).catch(() => {}); }, 1500);
     return () => clearTimeout(timer);
   }, [prefs, ready, account.status]);
+
+  // Household sharing: who's in this person's household, and the items the others added.
+  // Checked when the app opens, at most every 5 minutes when it comes back, and after any change.
+  const refreshHousehold = useCallback(async () => {
+    const session = await getSession().catch(() => null);
+    if (!session) return;
+    setAccount((a) => (a.status === 'ready' ? a : { ...a, status: 'ready', userId: session.userId }));
+    try {
+      const h = await myHousehold();
+      update({ household: h || null });
+      setSharedRows(h ? await householdItems() : []);
+    } catch (e) { /* offline: keep what we had */ }
+  }, [update]);
+  useEffect(() => {
+    if (!ready || account.status !== 'ready') return undefined;
+    let last = 0;
+    const check = () => {
+      if (Date.now() - last < 5 * 60 * 1000) return;
+      last = Date.now();
+      refreshHousehold();
+    };
+    check();
+    const sub = AppState.addEventListener('change', (state) => { if (state === 'active') check(); });
+    return () => sub.remove();
+  }, [ready, account.status, refreshHousehold]);
+
+  // The person who started a household keeps the server told whether they have Premium,
+  // so everyone in it gets Premium too.
+  const premiumNow = isPremium(prefs);
+  useEffect(() => {
+    const h = prefs.household;
+    if (!h || !h.isOwner || h.premium === premiumNow) return;
+    setHouseholdPremium(premiumNow)
+      .then(() => update((p) => (p.household ? { household: { ...p.household, premium: premiumNow } } : {})))
+      .catch(() => {});
+  }, [prefs.household, premiumNow, update]);
 
   // Paid Premium comes from Google Play: check when the app opens (and at most hourly when
   // it comes back to the front), and switch it on the moment a purchase goes through.
@@ -134,6 +174,8 @@ function Main() {
     setOpen(null);
     setPremium(null);
     setTab('home');
+    setSharedRows([]);
+    setHouseholdOpen(false);
     reset();
   }, [reset]);
 
@@ -158,15 +200,19 @@ function Main() {
       if (refundFor) { setRefundFor(null); return true; }
       if (history) { setHistory(false); return true; }
       if (secondhand) { setSecondhand(false); return true; }
+      if (householdOpen) { setHouseholdOpen(false); return true; }
       if (why) { setWhy(false); return true; }
       if (open) { setOpen(null); return true; }
       if (tab !== 'home') { setTab('home'); return true; }
       return false;
     });
     return () => sub.remove();
-  }, [open, tab, premium, scan, why, receipt, refundFor, history, secondhand]);
+  }, [open, tab, premium, scan, why, receipt, refundFor, history, secondhand, householdOpen]);
 
-  const matches = useMemo(() => cupboardMatches(prefs.cupboard, recalls), [prefs.cupboard, recalls]);
+  // The household's items count as part of this phone's cupboard (read only).
+  const sharedItems = useMemo(() => sharedItemsFrom(sharedRows, prefs.household, prefs.sharedDismissed || {}),
+    [sharedRows, prefs.household, prefs.sharedDismissed]);
+  const matches = useMemo(() => cupboardMatches([...prefs.cupboard, ...sharedItems], recalls), [prefs.cupboard, sharedItems, recalls]);
   const recallsById = useMemo(() => Object.fromEntries(recalls.map((r) => [r.id, r])), [recalls]);
 
   const openRecall = useCallback((recall) => setOpen(recall), []);
@@ -212,15 +258,24 @@ function Main() {
   };
 
   const notMine = (recall) => {
-    update((p) => ({
-      cupboard: p.cupboard.map((i) => (matches.some((m) => m.item.id === i.id && m.recall.id === recall.id)
-        ? { ...i, dismissed: [...(i.dismissed || []), recall.id] }
-        : i)),
-    }));
+    const sharedHits = matches.filter((m) => m.recall.id === recall.id && m.item.shared);
+    update((p) => {
+      const changes = {
+        cupboard: p.cupboard.map((i) => (matches.some((m) => m.item.id === i.id && m.recall.id === recall.id)
+          ? { ...i, dismissed: [...(i.dismissed || []), recall.id] }
+          : i)),
+      };
+      if (sharedHits.length) {
+        const dismissed = { ...(p.sharedDismissed || {}) };
+        for (const m of sharedHits) dismissed[m.item.id] = [...(dismissed[m.item.id] || []), recall.id];
+        changes.sharedDismissed = dismissed;
+      }
+      return changes;
+    });
     setOpen(null);
   };
 
-  const shared = { recalls, prefs, update, matches, recallsById, openRecall, goTo, account, onEnableAlerts: enableAlerts, onTestAlert: testAlert, onDeleteData: deleteMyData, openPremium, openScan, openWhy, openReceipt, openRefund, openHistory, openSecondhand };
+  const shared = { recalls, prefs, update, matches, recallsById, openRecall, goTo, account, onEnableAlerts: enableAlerts, onTestAlert: testAlert, onDeleteData: deleteMyData, openPremium, openScan, openWhy, openReceipt, openRefund, openHistory, openSecondhand, openHousehold: () => setHouseholdOpen(true), sharedItems };
 
   if (!ready) {
     return (
@@ -265,6 +320,18 @@ function Main() {
         onSorted={(id, outcome, amount) => { update((p) => sortFlag(p, id, outcome, amount)); setRefundFor(null); setHistory(true); }}
       />
     );
+  } else if (householdOpen) {
+    screen = (
+      <HouseholdScreen
+        household={prefs.household}
+        premium={isPremium(prefs)}
+        alertsOn={!!account.permission}
+        onChanged={refreshHousehold}
+        onClose={() => setHouseholdOpen(false)}
+        openPremium={(reason) => { setHouseholdOpen(false); openPremium(reason); }}
+        onEnableAlerts={enableAlerts}
+      />
+    );
   } else if (secondhand) {
     screen = (
       <SecondHandScreen
@@ -302,7 +369,7 @@ function Main() {
 
   // Full-screen pages (a recall, plans, scanner, "Why it matters") hide the tab bar, so keep
   // their bottom buttons clear of the phone's own navigation bar.
-  const showTabs = !open && !premium && !scan && !why && !receipt && !refundFor && !history && !secondhand;
+  const showTabs = !open && !premium && !scan && !why && !receipt && !refundFor && !history && !secondhand && !householdOpen;
 
   return (
     <View style={[styles.root, { paddingTop: insets.top, paddingBottom: showTabs ? 0 : insets.bottom }]}>
