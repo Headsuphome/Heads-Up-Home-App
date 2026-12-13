@@ -1,0 +1,375 @@
+CREATE FUNCTION
+CREATE TABLE
+ALTER TABLE
+psql:supabase/migrations/0009_shared_products.sql:31: NOTICE:  policy "shared products are public" for relation "public.shared_products" does not exist, skipping
+DROP POLICY
+CREATE POLICY
+GRANT
+CREATE FUNCTION
+REVOKE
+GRANT
+ shared_products 
+-----------------
+               0
+(1 row)
+
+ ean13_ok | ean13_bad | ean8_ok | upca_ok 
+----------+-----------+---------+---------
+ t        | f         | t       | t
+(1 row)
+
+SET
+ suggest_product 
+-----------------
+ 
+(1 row)
+
+ suggest_product 
+-----------------
+ 
+(1 row)
+
+ suggest_product 
+-----------------
+ 
+(1 row)
+
+ suggest_product 
+-----------------
+ 
+(1 row)
+
+ suggest_product 
+-----------------
+ 
+(1 row)
+
+    barcode    |      name       |   brand   | confirmations 
+---------------+-----------------+-----------+---------------
+ 5000112637922 | Coca-Cola 330ml | Coca-Cola |             2
+(1 row)
+
+psql:scripts/sql-tests/0009_shared_products_test.sql:19: NOTICE:  anon cannot insert directly: ok
+DO
+RESET
+DO
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE FUNCTION
+GRANT
+GRANT
+CREATE EXTENSION
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+psql:scripts/sql-tests/0010_setup.sql:29: NOTICE:  policy "own cupboard" for relation "public.cupboard_items" does not exist, skipping
+DROP POLICY
+CREATE POLICY
+GRANT
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+ALTER TABLE
+ALTER TABLE
+CREATE FUNCTION
+psql:supabase/migrations/0010_households.sql:50: NOTICE:  policy "household cupboard read" for relation "public.cupboard_items" does not exist, skipping
+DROP POLICY
+CREATE POLICY
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+REVOKE
+GRANT
+ households 
+------------
+          0
+(1 row)
+
+psql:supabase/migrations/0010_households.sql:21: NOTICE:  relation "households" already exists, skipping
+CREATE TABLE
+psql:supabase/migrations/0010_households.sql:28: NOTICE:  relation "household_members" already exists, skipping
+CREATE TABLE
+psql:supabase/migrations/0010_households.sql:30: NOTICE:  relation "household_members_household_idx" already exists, skipping
+CREATE INDEX
+ALTER TABLE
+ALTER TABLE
+CREATE FUNCTION
+DROP POLICY
+CREATE POLICY
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+CREATE FUNCTION
+REVOKE
+GRANT
+ households 
+------------
+          0
+(1 row)
+
+INSERT 0 4
+INSERT 0 1
+INSERT 0 3
+CREATE FUNCTION
+CREATE FUNCTION
+GRANT
+SET
+SET
+        expect        
+----------------------
+ ok: code looks right
+(1 row)
+
+         expect         
+------------------------
+ ok: owner is in charge
+(1 row)
+
+                raises                 
+---------------------------------------
+ ok: refused with already-in-household
+(1 row)
+
+ set_household_premium 
+-----------------------
+ 
+(1 row)
+
+SET
+                expect                 
+---------------------------------------
+ ok: not in a household before joining
+(1 row)
+
+ join_household 
+----------------
+ 
+(1 row)
+
+ join_household 
+----------------
+ 
+(1 row)
+
+     expect      
+-----------------
+ ok: two members
+(1 row)
+
+          expect           
+---------------------------
+ ok: household has Premium
+(1 row)
+
+              expect              
+----------------------------------
+ ok: Sam sees the owner's 2 items
+(1 row)
+
+                expect                
+--------------------------------------
+ ok: Sam can't see a stranger's items
+(1 row)
+
+UPDATE 0
+              expect               
+-----------------------------------
+ ok: Sam can't change shared items
+(1 row)
+
+ remove_household_member 
+-------------------------
+ 
+(1 row)
+
+           expect            
+-----------------------------
+ ok: Sam can't remove anyone
+(1 row)
+
+ set_household_premium 
+-----------------------
+ 
+(1 row)
+
+            expect            
+------------------------------
+ ok: Sam can't change Premium
+(1 row)
+
+SET
+          expect          
+--------------------------
+ ok: stranger isn't in it
+(1 row)
+
+                expect                 
+---------------------------------------
+ ok: stranger sees only their own item
+(1 row)
+
+             raises              
+---------------------------------
+ ok: refused with code-not-found
+(1 row)
+
+                         raises                          
+---------------------------------------------------------
+ ok: refused with permission denied for table households
+(1 row)
+
+RESET
+                     expect                     
+------------------------------------------------
+ ok: monitor alert: owner, Sam and the stranger
+(1 row)
+
+                   expect                    
+---------------------------------------------
+ ok: Sam is alerted about the shared monitor
+(1 row)
+
+SET
+                               raises                                
+---------------------------------------------------------------------
+ ok: refused with permission denied for function cupboard_candidates
+(1 row)
+
+RESET
+DO
+SET
+SET
+ join_household 
+----------------
+ 
+(1 row)
+
+SET
+ join_household 
+----------------
+ 
+(1 row)
+
+SET
+ join_household 
+----------------
+ 
+(1 row)
+
+SET
+ join_household 
+----------------
+ 
+(1 row)
+
+SET
+             raises              
+---------------------------------
+ ok: refused with household-full
+(1 row)
+
+SET
+ remove_household_member 
+-------------------------
+ 
+(1 row)
+
+            expect            
+------------------------------
+ ok: owner removed one person
+(1 row)
+
+SET
+ set_member_name 
+-----------------
+ 
+(1 row)
+
+     expect      
+-----------------
+ ok: Sam renamed
+(1 row)
+
+ leave_household 
+-----------------
+ 
+(1 row)
+
+    expect    
+--------------
+ ok: Sam left
+(1 row)
+
+               expect                
+-------------------------------------
+ ok: Sam no longer sees shared items
+(1 row)
+
+SET
+ leave_household 
+-----------------
+ 
+(1 row)
+
+SET
+             expect              
+---------------------------------
+ ok: closing it removes everyone
+(1 row)
+
+RESET
+         expect         
+------------------------
+ ok: no households left
+(1 row)
+
+           result            
+-----------------------------
+ ALL HOUSEHOLD CHECKS PASSED
+(1 row)
+
