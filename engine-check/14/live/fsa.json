@@ -1,0 +1,396 @@
+[
+ {
+  "id": "fsa:FSA-AA-59-2026",
+  "title": "COOK recalls Beef & Red Wine Bolognese Sauce because of undeclared celery",
+  "publishedAt": "2026-12-09T00:00:00.000Z",
+  "categories": [
+   "food-drink"
+  ],
+  "risk": null,
+  "summary": "Celery\nThis product contains celery making it a possible health risk for anyone with an allergy to celery.",
+  "advice": "If you have bought the above product and have an allergy to celery, do not eat it. Instead return it to the store from where it was bought, call COOK on 01732 7",
+  "products": [
+   {
+    "name": "Beef & Red Wine Bolognese Sauce",
+    "barcode": null,
+    "batches": [
+     "All batch codes"
+    ]
+   }
+  ],
+  "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-59-2026",
+  "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-AA-59-2026/FSA-AA-59-2026-COOK-recalls-Beef-Red-Wine-Bolognese-sauce-because-of-undeclared-celery.pdf",
+  "imageUrl": null
+ },
+ {
+  "id": "fsa:FSA-AA-58-2026",
+  "title": "Healthy Fit recalls Protein Peanut Butter bars because of undeclared almond, cashew, hazelnut and pistachio (nuts)",
+  "publishedAt": "2026-12-09T00:00:00.000Z",
+  "categories": [
+   "food-drink"
+  ],
+  "risk": null,
+  "summary": "The product contains almond, cashew, hazelnut and pistachio (nuts) making it a possible health risk for anyone with an allergy to almond, cashew, hazelnut and/o",
+  "advice": "If you have bought the above product, do not eat it. Instead, return it to where you bought it from for a full refund. Any customers with queries or concerns ca",
+  "products": [
+   {
+    "name": "Healthy Fit Protein Bar Peanut Butter",
+    "barcode": null,
+    "batches": [
+     "All Batch Codes"
+    ]
+   }
+  ],
+  "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-58-2026",
+  "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-AA-58-2026/FSA-AA-58-2026-Lidl-Recall-of-Healthyfit-Vegan-Protein-Bar-Peanut-Butter-60g.pdf",
+  "imageUrl": null
+ },
+ {
+  "id": "fsa:FSA-AA-54-2026-update-2",
+  "title": "Update 2 - Healthy Fit recalls Protein Bars because of undeclared peanuts",
+  "publishedAt": "2026-12-09T00:00:00.000Z",
+  "categories": [
+   "food-drink"
+  ],
+  "risk": null,
+  "summary": "Allergen: Peanuts\nThese products contain peanuts making them a possible health risk for anyone with an allergy to peanuts.",
+  "advice": "If you have bought the above products, do not eat them. Instead, return them to where you bought them from for a full refund. Any customers with queries or conc",
+  "products": [
+   {
+    "name": "Healthy Fit Vegan Protein Bar Hazelnut Nougat",
+    "barcode": null,
+    "batches": [
+     "All Batch Codes"
+    ]
+   },
+   {
+    "name": "Healthy Fit Protein Bar Pistachio",
+    "barcode": null,
+    "batches": [
+     "All Batch Codes"
+    ]
+   },
+   {
+    "name": "Healthy Fit Protein Bar Hazelnut Praline",
+    "barcode": null,
+    "batches": [
+     "All Batch Codes"
+    ]
+   }
+  ],
+  "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-54-2026-update-2",
+  "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-AA-54-2026-update-2/FSA-AA-54-2026-Update-2-Lidl-Recall-of-Healthyfit-Vegan-Protein-Bars.pdf",
+  "imageUrl": null
+ },
+ {
+  "id": "fsa:FSA-AA-57-2026",
+  "title": "Cloudwater Brew Co recalls various alcohol-free drinks because of undeclared wheat (gluten)",
+  "publishedAt": "2026-12-08T00:00:00.000Z",
+  "categories": [
+   "food-drink"
+  ],
+  "risk": null,
+  "summary": "Wheat (gluten)\nThese products contain wheat (gluten) making it a possible health risk for anyone with an allergy or intolerance to wheat or gluten, or with coel",
+  "advice": "If you have bought the above product and have an allergy or intolerance to wheat or gluten or have coeliac disease, do not drink it. Instead, return them to the",
+  "products": [
+   {
+    "name": "Fresh AF IPA",
+    "barcode": null,
+    "batches": [
+     "2180"
+    ]
+   },
+   {
+    "name": "Fresh AF IPA",
+    "barcode": null,
+    "batches": [
+     "2191"
+    ]
+   },
+   {
+    "name": "Fresh AF IPA",
+    "barcode": null,
+    "batches": [
+     "2207"
+    ]
+   },
+   {
+    "name": "Fresh AF IPA",
+    "barcode": null,
+    "batches": [
+     "2218"
+    ]
+   },
+   {
+    "name": "Fresh AF IPA",
+    "barcode": null,
+    "batches": [
+     "2223"
+    ]
+   },
+   {
+    "name": "Fresh AF IPA",
+    "barcode": null,
+    "batches": [
+     "2241"
+    ]
+   },
+   {
+    "name": "Fresh: Mosaic Edition AF Hazy IPA",
+    "barcode": null,
+    "batches": [
+     "2222"
+    ]
+   },
+   {
+    "name": "Kopra (x Bundobust) AF DDH Pale",
+    "barcode": null,
+    "batches": [
+     "2269"
+    ]
+   },
+   {
+    "name": "Tasty AF Cherry & Hibiscus Sour",
+    "barcode": null,
+    "batches": [
+     "2212"
+    ]
+   }
+  ],
+  "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-57-2026",
+  "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-AA-57-2026/FSA-AA-57-2026-Cloudwater-Brew-Co-recalls-alcohol-free-beers-because-of-undeclared-wheat.pdf",
+  "imageUrl": null
+ },
+ {
+  "id": "fsa:FSA-AA-56-2026",
+  "title": "Pladis recalls 2 varieties of McVities Penguin Bites Baked Snack Crackers because of undeclared milk",
+  "publishedAt": "2026-12-04T00:00:00.000Z",
+  "categories": [
+   "food-drink"
+  ],
+  "risk": null,
+  "summary": "Milk\nThese products contain milk making them a possible health risk for anyone with an allergy or intolerance to milk or milk constituents.",
+  "advice": "If you have bought the above products and have an allergy or intolerance to milk or milk constituents do not eat them. Instead, return them to the store where y",
+  "products": [
+   {
+    "name": "Penguin Bites Lightly Salted Flavour Baked Snack Crackers",
+    "barcode": null,
+    "batches": []
+   },
+   {
+    "name": "Penguin Bites Salt & Vinegar Flavour Baked Snack Crackers",
+    "barcode": null,
+    "batches": []
+   }
+  ],
+  "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-56-2026",
+  "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-AA-56-2026/Penguin-Bites-allergy-alert-FSA-AA-56-2026.pdf",
+  "imageUrl": null
+ },
+ {
+  "id": "fsa:FSA-AA-54-2026-update-1",
+  "title": "Update 1 - Healthy Fit recalls Vegan Protein Bar Hazelnut Nougat because of undeclared peanuts",
+  "publishedAt": "2026-12-03T00:00:00.000Z",
+  "categories": [
+   "food-drink"
+  ],
+  "risk": null,
+  "summary": "Peanuts\nThis product contains peanuts making it a possible health risk for anyone with an allergy to peanuts.",
+  "advice": "If you have bought the above product, do not eat it. Instead, return it to where you bought it from for a full refund. Any customers with queries or concerns ca",
+  "products": [
+   {
+    "name": "Healthy Fit Vegan Protein Bar Hazelnut Nougat",
+    "barcode": null,
+    "batches": [
+     "All Batch Codes"
+    ]
+   }
+  ],
+  "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-54-2026-update-1",
+  "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-AA-54-2026-update-1/FSA-AA-54-2026-Update-1-Lidl-Recall-of-Healthyfit-Vegan-Protein-Bar-Hazelnut-Nougat-60g.pdf",
+  "imageUrl": null
+ },
+ {
+  "id": "fsa:FSA-PRIN-56-2026",
+  "title": "ASDA recalls various Exceptional by ASDA frozen products because of inadequate cooking instructions",
+  "publishedAt": "2026-12-01T00:00:00.000Z",
+  "categories": [
+   "food-drink"
+  ],
+  "risk": null,
+  "summary": "The products may be undercooked after following the pack’s cooking instructions, which makes the products unsafe to eat.",
+  "advice": "If you have bought the above products do not eat them. Instead, return them to your nearest ASDA store for a full refund. For further information, please contac",
+  "products": [
+   {
+    "name": "Exceptional by ASDA Sea Bream Fillets with a Tomato & Herb Sauce",
+    "barcode": null,
+    "batches": []
+   },
+   {
+    "name": "Exceptional by ASDA Yellowfin Sole Fillets with a Lemon, Parsley & Pepper Butter",
+    "barcode": null,
+    "batches": []
+   }
+  ],
+  "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-56-2026",
+  "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-PRIN-56-2026/Customer-notice-ASDA-recalls-Exceptional-by-ASDA-Frozen-Fish-products-with-inadequate-cooking-instructions.pdf",
+  "imageUrl": null
+ },
+ {
+  "id": "fsa:FSA-AA-55-2026",
+  "title": "Dundeis UK Ltd recalls Minton & Donello Original Muesli because of undeclared Brazil nuts (nuts)",
+  "publishedAt": "2026-11-26T00:00:00.000Z",
+  "categories": [
+   "food-drink"
+  ],
+  "risk": null,
+  "summary": "Allergen: Brazil nuts (nuts)\nThis product contains Brazil nuts (nuts) which are not declared on the label, making it a possible health risk for anyone with an a",
+  "advice": "If you have bought the above product and have an allergy or sensitivity to Brazil nuts (nuts), do not eat it. Instead, return it to the store from where it was ",
+  "products": [
+   {
+    "name": "Minton & Donello Original Muesli",
+    "barcode": null,
+    "batches": [
+     "All batches"
+    ]
+   }
+  ],
+  "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-55-2026",
+  "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-AA-55-2026/Customer-notice-Dundeis-UK-Ltd-recalls-Minton-Donello-Original-Muesli-because-of-undeclared-Brazil-nuts-nuts.pdf",
+  "imageUrl": null
+ },
+ {
+  "id": "fsa:FSA-PRIN-55-2026",
+  "title": "Co-op recalls Co-op King Prawns in a Chilli & Coriander Marinade because of incorrect use by dates",
+  "publishedAt": "2026-11-25T00:00:00.000Z",
+  "categories": [
+   "food-drink"
+  ],
+  "risk": null,
+  "summary": "The product is labelled with incorrect use by dates of 27 December 2026 and 30 December 2026 which makes it unsafe to eat after the correct use by dates of 27 N",
+  "advice": "If you have bought the above product, please do not consume it after the correct use by date of either 27 or 30 November 2026. Instead, return it to your local ",
+  "products": [
+   {
+    "name": "Co-op King Prawns in a Chilli & Coriander Marinade",
+    "barcode": null,
+    "batches": []
+   }
+  ],
+  "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-55-2026",
+  "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-PRIN-55-2026/prin-pdf.pdf",
+  "imageUrl": null
+ },
+ {
+  "id": "fsa:FSA-AA-54-2026",
+  "title": "Healthy Fit recalls Vegan Protein Bar Hazelnut Nougat because of undeclared peanuts",
+  "publishedAt": "2026-11-25T00:00:00.000Z",
+  "categories": [
+   "food-drink"
+  ],
+  "risk": null,
+  "summary": "Allergen: Peanuts\nThis product contains peanuts making it a possible health risk for anyone with an allergy to peanuts.",
+  "advice": "If you have bought the above product, do not eat it. Instead, return it to where you bought it from for a full refund. Any customers with queries or concerns ca",
+  "products": [
+   {
+    "name": "Healthy Fit Vegan Protein Bar Hazelnut Nougat",
+    "barcode": null,
+    "batches": [
+     "4245",
+     "4343"
+    ]
+   }
+  ],
+  "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-aa-54-2026",
+  "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-AA-54-2026/POS-Healthy-Fit-Protein-Bar-Hazelnut-Updated-product-image.pdf",
+  "imageUrl": null
+ },
+ {
+  "id": "fsa:FSA-PRIN-54-2026",
+  "title": "Hotel Chocolat recalls several chocolate products because of the possible presence of Salmonella",
+  "publishedAt": "2026-11-21T00:00:00.000Z",
+  "categories": [
+   "food-drink"
+  ],
+  "risk": null,
+  "summary": "The possible presence of Salmonella in the products listed above.\nSymptoms caused by salmonella usually include fever, diarrhoea and abdominal cramps. If you ar",
+  "advice": "If you have bought any of the above products (purchased between 02/10/2026 and 08/10/2026), do not eat them. Instead, return them to the store where you purchas",
+  "products": [
+   {
+    "name": "Christmas Classic Chocolate Box 9-Piece",
+    "barcode": null,
+    "batches": [
+     "26233"
+    ]
+   },
+   {
+    "name": "Christmas Classic Chocolate Box 18-Piece",
+    "barcode": null,
+    "batches": [
+     "26230",
+     "26231",
+     "26232",
+     "26233",
+     "26250"
+    ]
+   },
+   {
+    "name": "Christmas Classic Chocolate Box 18-Piece",
+    "barcode": null,
+    "batches": [
+     "26260",
+     "26261"
+    ]
+   },
+   {
+    "name": "Christmas Classic Chocolate Box 24-Piece",
+    "barcode": null,
+    "batches": [
+     "26239",
+     "26240"
+    ]
+   },
+   {
+    "name": "Christmas Classic Chocolate Box 24-Piece",
+    "barcode": null,
+    "batches": [
+     "26258",
+     "26259",
+     "26260"
+    ]
+   },
+   {
+    "name": "Christmas Classic Chocolate Box 48-Piece",
+    "barcode": null,
+    "batches": [
+     "26244"
+    ]
+   }
+  ],
+  "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-54-2026",
+  "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-PRIN-54-2026/Hotel-Chocolat-recalls-several-chocolate-products-because-of-the-possible-presence-of-Salmonella.pdf",
+  "imageUrl": null
+ },
+ {
+  "id": "fsa:FSA-PRIN-53-2026",
+  "title": "Card Factory recalls Red and White Candy Canes because they may contain pieces of metal",
+  "publishedAt": "2026-11-18T00:00:00.000Z",
+  "categories": [
+   "food-drink"
+  ],
+  "risk": null,
+  "summary": "This product may contain pieces of metal which makes it unsafe to eat.",
+  "advice": "If you have bought any of the above product do not eat it. Instead, return it to the store from where it was bought for a full refund. For further enquiries, pl",
+  "products": [
+   {
+    "name": "Candy Canes, Red & White",
+    "barcode": null,
+    "batches": [
+     "M01S06072601"
+    ]
+   }
+  ],
+  "sourceUrl": "https://www.food.gov.uk/news-alerts/alert/fsa-prin-53-2026",
+  "documentUrl": "https://s3-eu-west-1.amazonaws.com/fsa-alerts-files/production/FSA-PRIN-53-2026/FSA-PRIN-53-2026-Card-Factory-recalls-Red-and-White-Candy-Canes-because-they-may-contain-pieces-of-metal.pdf",
+  "imageUrl": null
+ }
+]

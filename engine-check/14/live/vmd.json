@@ -1,0 +1,52 @@
+[
+ {
+  "id": "vmd:-for-injection-for-dogs-and-cats-product-defect-recall-alert",
+  "title": "Sededorm 1 mg/ml Solution for Injection for Dogs and Cats",
+  "publishedAt": "2026-11-17T11:43:00.000Z",
+  "categories": [
+   "pets"
+  ],
+  "risk": null,
+  "summary": "Mislabelling issues in the product packaging.",
+  "advice": "Please note that this recall only affects products in this batch which are mislabelled in the Spanish language. Vetpharma Animal Health S.L. is contacting whole",
+  "products": [
+   {
+    "name": "Sededorm 1mg/ml Solution for Injection for Dogs and Cats Vm 32509/4000",
+    "barcode": null,
+    "batches": [
+     "X-006"
+    ]
+   }
+  ],
+  "sourceUrl": "https://www.gov.uk/government/news/sededorm-1-mgml-solution-for-injection-for-dogs-and-cats-product-defect-recall-alert",
+  "documentUrl": null,
+  "imageUrl": null
+ },
+ {
+  "id": "vmd:ion-for-cutaneous-administration-product-defect-recall-alert",
+  "title": "Scabigard Suspension for Cutaneous Administration",
+  "publishedAt": "2026-04-02T11:07:43.000Z",
+  "categories": [
+   "pets"
+  ],
+  "risk": null,
+  "summary": "The affected batches may not demonstrate the expected signs of take following administration.",
+  "advice": "This recall applies to the following batches: Zoetis is contacting wholesalers and veterinarians to immediately review inventory and quarantine products subject",
+  "products": [
+   {
+    "name": "Scabigard Suspension for Cutaneous Administration",
+    "barcode": null,
+    "batches": [
+     "7482095A01",
+     "7482095A02",
+     "7482095B01",
+     "7482095B02",
+     "7482095D01"
+    ]
+   }
+  ],
+  "sourceUrl": "https://www.gov.uk/government/news/scabigard-suspension-for-cutaneous-administration-product-defect-recall-alert",
+  "documentUrl": null,
+  "imageUrl": null
+ }
+]
