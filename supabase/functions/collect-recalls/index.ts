@@ -19,7 +19,7 @@ import { matchRecall, notificationText } from '../_shared/matching.ts';
 import { sendPush, type PushMessage } from '../_shared/push.ts';
 import type { CupboardItem, Match, Recall, UserProfile } from '../_shared/types.ts';
 import { bestPhoto, downloadPdf, imagePath } from '../_shared/images.ts';
-import { mapLimit } from '../_shared/util.ts';
+import { describeError, mapLimit } from '../_shared/util.ts';
 
 const PHOTOS_PER_RUN = 25; // the rest are picked up on later hourly runs
 const PHOTO_BUCKET = 'recall-images';
@@ -68,7 +68,7 @@ const FIRST_RUN_DAYS_BY_SOURCE: Record<string, number> = { vmd: 365, hse: 730 };
 // backfill may keep starting new batches, so the whole run stays well inside its time limit.
 const BACKFILL_SECONDS = 55;
 /** Shown in each run's report, so we can tell which version of the engine ran. */
-const ENGINE_VERSION = '2026-11-08.1';
+const ENGINE_VERSION = '2026-12-13.1';
 
 type Db = SupabaseClient;
 
@@ -81,7 +81,10 @@ function recallRow(r: Recall) {
   };
 }
 
-async function saveRecalls(db: Db, recalls: Recall[]): Promise<Recall[]> {
+async function saveRecalls(db: Db, given: Recall[]): Promise<Recall[]> {
+  // The same notice can appear twice in one batch (sources sometimes list it twice), and Postgres
+  // refuses to update one row twice in a single upsert. Keep the last copy of each.
+  const recalls = [...new Map(given.map((r) => [r.id, r])).values()];
   if (recalls.length === 0) return [];
   const ids = recalls.map((r) => r.id);
   const { data: existing, error: readErr } = await db.from('recalls').select('id').in('id', ids);
@@ -126,7 +129,7 @@ async function collectSource(db: Db, source: string, fetcher: typeof fetchFsaSin
     await db.from('sync_state').upsert({ source, last_seen_at: latest, last_run_at: runStarted, last_error: null });
     return { newRecalls, firstRun };
   } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
+    const message = describeError(err);
     await db.from('sync_state').upsert({ source, last_seen_at: state?.last_seen_at ?? null, last_run_at: runStarted, last_error: message });
     return { newRecalls: [], firstRun, error: message };
   }
@@ -239,7 +242,7 @@ Deno.serve(async (req) => {
         alerts += r.alerts;
         pushed += r.pushed;
       } catch (err) {
-        errors.push(`${recall.id}: ${err instanceof Error ? err.message : String(err)}`);
+        errors.push(`${recall.id}: ${describeError(err)}`);
       }
     }
   }
@@ -264,13 +267,13 @@ Deno.serve(async (req) => {
       save: async (recalls) => { await saveRecalls(db, recalls); },
     });
   } catch (err) {
-    errors.push(`backfill: ${err instanceof Error ? err.message : String(err)}`);
+    errors.push(`backfill: ${describeError(err)}`);
   }
 
   try {
     report.photos = await addPhotos(db);
   } catch (err) {
-    errors.push(`photos: ${err instanceof Error ? err.message : String(err)}`);
+    errors.push(`photos: ${describeError(err)}`);
   }
 
   report.alertsCreated = alerts;

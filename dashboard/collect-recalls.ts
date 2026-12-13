@@ -238,6 +238,21 @@ async function getJson(fetchFn: FetchFn, url: string, attempts = 3): Promise<Jso
   return await withRetries(attempts, async () => await (await request(fetchFn, url, 'application/json')).json());
 }
 
+/**
+ * A readable message for any error. Database errors from Supabase are plain objects
+ * ({ message, details, hint, code }), which otherwise print as "[object Object]".
+ */
+function describeError(err: unknown): string {
+  if (err instanceof Error) return err.message;
+  if (err && typeof err === 'object') {
+    const e = err as Record<string, unknown>;
+    const parts = [e.message, e.details, e.hint].filter((p) => typeof p === 'string' && p.trim()) as string[];
+    if (parts.length) return parts.join(' | ') + (e.code ? ` (code ${e.code})` : '');
+    try { return JSON.stringify(err); } catch { /* fall through */ }
+  }
+  return String(err);
+}
+
 // ───────── categories.ts ─────────
 // Our own category and allergen vocabulary. The app's chips use these keys,
 // and both agencies' data is translated into them here.
@@ -1743,6 +1758,35 @@ const BACKFILL_STEPS: Record<string, Step> = {
   eu: euStep,
 };
 
+type BackfillReport = { saved: number; offset: number; done: boolean; error?: string; skipped?: string[] };
+
+/**
+ * Saves a batch. If the batch won't save, saves the recalls one at a time and skips any that
+ * still fail (reported by id), so one bad notice can't hold a whole source up forever.
+ * If every single one fails, the problem isn't the notices (the database may be down), so it throws
+ * and the batch is tried again next run.
+ */
+async function saveBatch(save: (recalls: Recall[]) => Promise<void>, recalls: Recall[]): Promise<{ saved: number; skipped: string[] }> {
+  if (!recalls.length) return { saved: 0, skipped: [] };
+  try {
+    await save(recalls);
+    return { saved: recalls.length, skipped: [] };
+  } catch (batchErr) {
+    let saved = 0;
+    const skipped: string[] = [];
+    for (const recall of recalls) {
+      try {
+        await save([recall]);
+        saved += 1;
+      } catch (err) {
+        skipped.push(`${recall.id}: ${describeError(err)}`);
+      }
+    }
+    if (!saved) throw batchErr;
+    return { saved, skipped };
+  }
+}
+
 function backfillStartDate(now = new Date()): string {
   return new Date(now.getTime() - BACKFILL_DAYS * 86400_000).toISOString().slice(0, 10);
 }
@@ -1758,8 +1802,8 @@ async function runBackfill(opts: {
   save: (recalls: Recall[]) => Promise<void>;
   deadline: number; // ms timestamp: start no new batch after this
   now?: Date;
-}): Promise<Record<string, { saved: number; offset: number; done: boolean; error?: string }>> {
-  const report: Record<string, { saved: number; offset: number; done: boolean; error?: string }> = {};
+}): Promise<Record<string, BackfillReport>> {
+  const report: Record<string, BackfillReport> = {};
   const states = new Map((await opts.load()).map((s) => [s.key, s]));
   for (const [key, step] of Object.entries(BACKFILL_STEPS)) {
     const state = states.get(key) ?? { key, fromDate: backfillStartDate(opts.now), offset: 0, done: false };
@@ -1767,12 +1811,12 @@ async function runBackfill(opts: {
     if (Date.now() > opts.deadline) break;
     try {
       const batch = await step(opts.fetchFn, state.fromDate, state.offset);
-      if (batch.recalls.length) await opts.save(batch.recalls);
+      const { saved, skipped } = await saveBatch(opts.save, batch.recalls);
       const next = { ...state, offset: state.offset + batch.scanned, done: batch.done };
       await opts.store(next);
-      report[key] = { saved: batch.recalls.length, offset: next.offset, done: next.done };
+      report[key] = { saved, offset: next.offset, done: next.done, ...(skipped.length ? { skipped } : {}) };
     } catch (err) {
-      report[key] = { saved: 0, offset: state.offset, done: false, error: err instanceof Error ? err.message : String(err) };
+      report[key] = { saved: 0, offset: state.offset, done: false, error: describeError(err) };
     }
   }
   return report;
@@ -2164,7 +2208,7 @@ const FIRST_RUN_DAYS_BY_SOURCE: Record<string, number> = { vmd: 365, hse: 730 };
 // backfill may keep starting new batches, so the whole run stays well inside its time limit.
 const BACKFILL_SECONDS = 55;
 /** Shown in each run's report, so we can tell which version of the engine ran. */
-const ENGINE_VERSION = '2026-11-08.1';
+const ENGINE_VERSION = '2026-12-13.1';
 
 type Db = SupabaseClient;
 
@@ -2177,7 +2221,10 @@ function recallRow(r: Recall) {
   };
 }
 
-async function saveRecalls(db: Db, recalls: Recall[]): Promise<Recall[]> {
+async function saveRecalls(db: Db, given: Recall[]): Promise<Recall[]> {
+  // The same notice can appear twice in one batch (sources sometimes list it twice), and Postgres
+  // refuses to update one row twice in a single upsert. Keep the last copy of each.
+  const recalls = [...new Map(given.map((r) => [r.id, r])).values()];
   if (recalls.length === 0) return [];
   const ids = recalls.map((r) => r.id);
   const { data: existing, error: readErr } = await db.from('recalls').select('id').in('id', ids);
@@ -2222,7 +2269,7 @@ async function collectSource(db: Db, source: string, fetcher: typeof fetchFsaSin
     await db.from('sync_state').upsert({ source, last_seen_at: latest, last_run_at: runStarted, last_error: null });
     return { newRecalls, firstRun };
   } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
+    const message = describeError(err);
     await db.from('sync_state').upsert({ source, last_seen_at: state?.last_seen_at ?? null, last_run_at: runStarted, last_error: message });
     return { newRecalls: [], firstRun, error: message };
   }
@@ -2335,7 +2382,7 @@ Deno.serve(async (req) => {
         alerts += r.alerts;
         pushed += r.pushed;
       } catch (err) {
-        errors.push(`${recall.id}: ${err instanceof Error ? err.message : String(err)}`);
+        errors.push(`${recall.id}: ${describeError(err)}`);
       }
     }
   }
@@ -2360,13 +2407,13 @@ Deno.serve(async (req) => {
       save: async (recalls) => { await saveRecalls(db, recalls); },
     });
   } catch (err) {
-    errors.push(`backfill: ${err instanceof Error ? err.message : String(err)}`);
+    errors.push(`backfill: ${describeError(err)}`);
   }
 
   try {
     report.photos = await addPhotos(db);
   } catch (err) {
-    errors.push(`photos: ${err instanceof Error ? err.message : String(err)}`);
+    errors.push(`photos: ${describeError(err)}`);
   }
 
   report.alertsCreated = alerts;

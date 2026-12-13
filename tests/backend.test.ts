@@ -840,3 +840,62 @@ test('an allergen someone typed in matches food recalls that mention it as a who
   const matches = matchRecall(r, [profile({ userId: 'kiwi', allergens: ['other:kiwi'] }), profile({ userId: 'none', allergens: ['other:coconut'] })], []);
   assert.deepEqual(matches.map((m) => [m.userId, m.reason]), [['kiwi', 'allergen']]);
 });
+
+// ───────── Readable errors, and a bad notice can't block the back catalogue ─────────
+
+import { describeError } from '../supabase/functions/_shared/util.ts';
+
+test('database errors read properly instead of "[object Object]"', () => {
+  assert.equal(describeError(new Error('boom')), 'boom');
+  assert.equal(
+    describeError({ message: 'ON CONFLICT DO UPDATE command cannot affect row a second time', details: null, hint: 'Ensure that no rows proposed for insertion within the same command have duplicate constrained values.', code: '21000' }),
+    'ON CONFLICT DO UPDATE command cannot affect row a second time | Ensure that no rows proposed for insertion within the same command have duplicate constrained values. (code 21000)',
+  );
+  assert.equal(describeError({ status: 500 }), '{"status":500}');
+  assert.equal(describeError('plain'), 'plain');
+});
+
+test('the back catalogue skips a notice that won\'t save, and only stops if none will', async () => {
+  const stored = new Map<string, BackfillState>();
+  const saved: string[] = [];
+  const govukPage = (n: number) => JSON.stringify({ results: Array.from({ length: n }, (_, i) => ({ link: `/product-safety-alerts-reports-recalls/item-${i}`, title: `Item ${i}`, public_timestamp: '2025-01-01T00:00:00Z' })) });
+  const fetchFn = async (url: string | URL) => {
+    const u = new URL(String(url));
+    if (u.pathname === '/api/search.json') return new Response(u.searchParams.get('filter_format') === 'product_safety_alert_report_recall' ? govukPage(3) : JSON.stringify({ results: [] }));
+    if (u.pathname.startsWith('/api/content/')) {
+      const base = opssReport as Record<string, unknown>;
+      const slug = u.pathname.split('/').pop();
+      const n = slug!.split('-').pop();
+      return new Response(JSON.stringify({ ...base, title: `Product Safety Report: Test Light (2609-010${n})`, base_path: `/product-safety-alerts-reports-recalls/${slug}`, content_id: `content-${slug}` }));
+    }
+    if (u.hostname.endsWith('food.gov.uk')) return new Response(JSON.stringify({ items: [] }));
+    return new Response('<Safety-Gate></Safety-Gate>');
+  };
+  const opts = (save: (r: { id: string }[]) => Promise<void>) => ({
+    fetchFn: fetchFn as typeof fetch,
+    load: async () => [...stored.values()],
+    store: async (s: BackfillState) => { stored.set(s.key, s); },
+    save: save as never,
+    deadline: Date.now() + 60_000,
+    now: new Date('2026-11-03T00:00:00Z'),
+  });
+
+  // Saving fails for everything: the database is down, so don't move on.
+  const down = await runBackfill(opts(async () => { throw { message: 'connection refused', code: '08006' }; }));
+  assert.match(String(down.opss.error), /connection refused \(code 08006\)/);
+  assert.equal(stored.get('opss'), undefined, 'nothing recorded, so the batch is tried again');
+
+  // One notice is bad: the others save, it's reported, and the source moves on.
+  let bad = '';
+  const report = await runBackfill(opts(async (recalls) => {
+    if (recalls.length > 1) throw { message: 'value too long for type character varying(500)', code: '22001' };
+    if (!bad) bad = recalls[0].id;
+    if (recalls[0].id === bad) throw { message: 'value too long for type character varying(500)', code: '22001' };
+    saved.push(recalls[0].id);
+  }));
+  assert.ok(report.opss.saved >= 1, JSON.stringify(report.opss));
+  assert.equal(report.opss.skipped?.length, 1);
+  assert.match(report.opss.skipped![0], /value too long.*\(code 22001\)/);
+  assert.equal(report.opss.error, undefined);
+  assert.equal(stored.get('opss')?.offset, 3, 'moved past the bad notice');
+});

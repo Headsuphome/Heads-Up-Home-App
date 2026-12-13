@@ -12,7 +12,7 @@ import { normaliseMhraItem } from './mhra.ts';
 import { isVmdRecallTitle, normaliseVmdItem } from './vmd.ts';
 import { FSN_ALERT_TYPE, homeFsnsFrom } from './mhra-fsn.ts';
 import { euReportsSince, fetchEuReports } from './eu.ts';
-import { asArray, getJson, mapLimit, type FetchFn, type Json } from './util.ts';
+import { asArray, describeError, getJson, mapLimit, type FetchFn, type Json } from './util.ts';
 
 export const BACKFILL_DAYS = 730;
 
@@ -63,6 +63,35 @@ export const BACKFILL_STEPS: Record<string, Step> = {
   eu: euStep,
 };
 
+export type BackfillReport = { saved: number; offset: number; done: boolean; error?: string; skipped?: string[] };
+
+/**
+ * Saves a batch. If the batch won't save, saves the recalls one at a time and skips any that
+ * still fail (reported by id), so one bad notice can't hold a whole source up forever.
+ * If every single one fails, the problem isn't the notices (the database may be down), so it throws
+ * and the batch is tried again next run.
+ */
+async function saveBatch(save: (recalls: Recall[]) => Promise<void>, recalls: Recall[]): Promise<{ saved: number; skipped: string[] }> {
+  if (!recalls.length) return { saved: 0, skipped: [] };
+  try {
+    await save(recalls);
+    return { saved: recalls.length, skipped: [] };
+  } catch (batchErr) {
+    let saved = 0;
+    const skipped: string[] = [];
+    for (const recall of recalls) {
+      try {
+        await save([recall]);
+        saved += 1;
+      } catch (err) {
+        skipped.push(`${recall.id}: ${describeError(err)}`);
+      }
+    }
+    if (!saved) throw batchErr;
+    return { saved, skipped };
+  }
+}
+
 export function backfillStartDate(now = new Date()): string {
   return new Date(now.getTime() - BACKFILL_DAYS * 86400_000).toISOString().slice(0, 10);
 }
@@ -78,8 +107,8 @@ export async function runBackfill(opts: {
   save: (recalls: Recall[]) => Promise<void>;
   deadline: number; // ms timestamp: start no new batch after this
   now?: Date;
-}): Promise<Record<string, { saved: number; offset: number; done: boolean; error?: string }>> {
-  const report: Record<string, { saved: number; offset: number; done: boolean; error?: string }> = {};
+}): Promise<Record<string, BackfillReport>> {
+  const report: Record<string, BackfillReport> = {};
   const states = new Map((await opts.load()).map((s) => [s.key, s]));
   for (const [key, step] of Object.entries(BACKFILL_STEPS)) {
     const state = states.get(key) ?? { key, fromDate: backfillStartDate(opts.now), offset: 0, done: false };
@@ -87,12 +116,12 @@ export async function runBackfill(opts: {
     if (Date.now() > opts.deadline) break;
     try {
       const batch = await step(opts.fetchFn, state.fromDate, state.offset);
-      if (batch.recalls.length) await opts.save(batch.recalls);
+      const { saved, skipped } = await saveBatch(opts.save, batch.recalls);
       const next = { ...state, offset: state.offset + batch.scanned, done: batch.done };
       await opts.store(next);
-      report[key] = { saved: batch.recalls.length, offset: next.offset, done: next.done };
+      report[key] = { saved, offset: next.offset, done: next.done, ...(skipped.length ? { skipped } : {}) };
     } catch (err) {
-      report[key] = { saved: 0, offset: state.offset, done: false, error: err instanceof Error ? err.message : String(err) };
+      report[key] = { saved: 0, offset: state.offset, done: false, error: describeError(err) };
     }
   }
   return report;

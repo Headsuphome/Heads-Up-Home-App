@@ -168,6 +168,21 @@ async function getJson(fetchFn: FetchFn, url: string, attempts = 3): Promise<Jso
   return await withRetries(attempts, async () => await (await request(fetchFn, url, 'application/json')).json());
 }
 
+/**
+ * A readable message for any error. Database errors from Supabase are plain objects
+ * ({ message, details, hint, code }), which otherwise print as "[object Object]".
+ */
+function describeError(err: unknown): string {
+  if (err instanceof Error) return err.message;
+  if (err && typeof err === 'object') {
+    const e = err as Record<string, unknown>;
+    const parts = [e.message, e.details, e.hint].filter((p) => typeof p === 'string' && p.trim()) as string[];
+    if (parts.length) return parts.join(' | ') + (e.code ? ` (code ${e.code})` : '');
+    try { return JSON.stringify(err); } catch { /* fall through */ }
+  }
+  return String(err);
+}
+
 // ───────── push.ts ─────────
 // Sends phone notifications through Expo's push service, which delivers to
 // both Apple (APNs) and Android (FCM) from one request. Free to use.

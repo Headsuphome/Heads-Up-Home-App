@@ -160,3 +160,18 @@ export async function getTextUntil(fetchFn: FetchFn, url: string, enough: (text:
 export async function getJson(fetchFn: FetchFn, url: string, attempts = 3): Promise<Json> {
   return await withRetries(attempts, async () => await (await request(fetchFn, url, 'application/json')).json());
 }
+
+/**
+ * A readable message for any error. Database errors from Supabase are plain objects
+ * ({ message, details, hint, code }), which otherwise print as "[object Object]".
+ */
+export function describeError(err: unknown): string {
+  if (err instanceof Error) return err.message;
+  if (err && typeof err === 'object') {
+    const e = err as Record<string, unknown>;
+    const parts = [e.message, e.details, e.hint].filter((p) => typeof p === 'string' && p.trim()) as string[];
+    if (parts.length) return parts.join(' | ') + (e.code ? ` (code ${e.code})` : '');
+    try { return JSON.stringify(err); } catch { /* fall through */ }
+  }
+  return String(err);
+}
