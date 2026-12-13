@@ -43,6 +43,11 @@ jobs:
           sudo -u postgres psql -v ON_ERROR_STOP=1 -f supabase/migrations/0009_shared_products.sql >> out-sql.log 2>&1 || echo "MIGRATION FAILED" >> out-sql.log
           sudo -u postgres psql -q -c "grant insert on public.shared_products to anon;" >> out-sql.log 2>&1 || true
           sudo -u postgres psql -v ON_ERROR_STOP=1 -f scripts/sql-tests/0009_shared_products_test.sql >> out-sql.log 2>&1 || echo "SQL TEST FAILED" >> out-sql.log
+          sudo -u postgres psql -q -c "create database t10" >> out-sql.log 2>&1 || true
+          sudo -u postgres psql -d t10 -v ON_ERROR_STOP=1 -f scripts/sql-tests/0010_setup.sql >> out-sql.log 2>&1 || echo "SQL SETUP FAILED" >> out-sql.log
+          sudo -u postgres psql -d t10 -v ON_ERROR_STOP=1 -f supabase/migrations/0010_households.sql >> out-sql.log 2>&1 || echo "MIGRATION FAILED" >> out-sql.log
+          sudo -u postgres psql -d t10 -v ON_ERROR_STOP=1 -f supabase/migrations/0010_households.sql >> out-sql.log 2>&1 || echo "MIGRATION RERUN FAILED" >> out-sql.log
+          sudo -u postgres psql -d t10 -v ON_ERROR_STOP=1 -f scripts/sql-tests/0010_households_test.sql >> out-sql.log 2>&1 || echo "SQL TEST FAILED" >> out-sql.log
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v1.46.3
