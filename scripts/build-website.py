@@ -9,7 +9,7 @@ is loaded from any other company (no fonts, scripts, cookies or trackers).
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "website"
-UPDATED = "8 November 2026"
+UPDATED = "17 December 2026"
 EMAIL = "support@headsuphome.co.uk"
 SITE = "https://headsuphome.co.uk"
 
@@ -18,13 +18,13 @@ CONTROLLER = "Connor J Cronin"
 # Registration with the Information Commissioner's Office (data protection fee paid November 2026).
 ICO_NUMBER = "ZC292698"
 PLAY_URL = "https://play.google.com/store/apps/details?id=uk.co.headsuphome.app"
-TERMS_UPDATED = "8 November 2026"
+TERMS_UPDATED = "17 December 2026"
 
 # Switch to True (and update the dates above) on the day Premium goes on sale in Google Play.
-PREMIUM_ON_SALE = False
+PREMIUM_ON_SALE = True
 # Switch to True (and update the dates above) when the app with receipt scanning and the recall
 # history (1.4.0) is out.
-RECEIPTS_LIVE = False
+RECEIPTS_LIVE = True
 PREMIUM_PRICE = "£1.99 a month or £14.99 a year"
 MANAGE_STEPS = "Play Store, then your profile picture, then <strong>Payments and subscriptions</strong>, then <strong>Subscriptions</strong>"
 if PREMIUM_ON_SALE:

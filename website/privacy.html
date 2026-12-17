@@ -163,7 +163,7 @@ table.data td:first-child { font-weight: 600; width: 34%; }
 
 <article class="doc">
   <h1>Privacy policy</h1>
-  <p class="updated">Last updated 8 November 2026</p>
+  <p class="updated">Last updated 17 December 2026</p>
 
   <section class="notice summary" aria-labelledby="short">
     <h2 id="short" class="band" style="margin:0;font:700 0.9375rem/1 var(--sans)">The short version</h2>
@@ -204,7 +204,7 @@ table.data td:first-child { font-weight: 600; width: 34%; }
 
   <h2 id="what">2. What we collect and why</h2>
   <h3>On your phone</h3>
-  <p>Everything you choose in the app is saved on your phone: the categories you watch, the allergens in your household, the items in your cupboard, and whether you're on a free trial. If you never turn on alerts, this information stays on your phone and isn't sent to us.</p>
+  <p>Everything you choose in the app is saved on your phone: the categories you watch, the allergens in your household, the items in your cupboard, the recalls you've said you have and how you sorted them (your recall history, which stays on your phone), and whether you're on a free trial. If you never turn on alerts, this information stays on your phone and isn't sent to us.</p>
 
   <h3>If you turn on alerts</h3>
   <p>Alerts need to reach you while the app is closed, so when you turn them on the app creates a private account for you and copies the following to it:</p>
@@ -216,6 +216,7 @@ table.data td:first-child { font-weight: 600; width: 34%; }
       <tr><td>Your cupboard: the product names, brands and barcodes you add, and any recalls you've marked as "Not mine"</td><td>Checking each new recall against the things you own, and not alerting you again about something you've ruled out.</td></tr>
       <tr><td>Your phone's alert address (a code that lets notifications reach this phone) and whether it's an Android phone or an iPhone</td><td>Sending alerts to your phone.</td></tr>
       <tr><td>Your alert history: which recalls we've alerted you about, and why</td><td>Making sure you never get the same alert twice, and sending daily summaries.</td></tr>
+      <tr><td>If you start or join a household: which household you're in, the name you give it, and whether the person who started it has Premium (and when that was last checked)</td><td>Sharing your cupboard with the people in your household: they see your name and the items in your cupboard, and get alerts about them. Your allergy and category choices stay private. Leaving the household, or deleting your data, removes you from it.</td></tr>
     </tbody>
   </table>
   <p>Changes you make in the app are copied to your account a moment later. If you remove an allergen or a cupboard item, it's removed from your account too.</p>
@@ -228,14 +229,14 @@ table.data td:first-child { font-weight: 600; width: 34%; }
   <p>If you scan a barcode that none of the product databases know and type the product's name to add it to your cupboard, that barcode, name and brand are added to Heads Up Home's shared product list. Then the next person who scans it can see what it is. Nothing about you is added with it, and it isn't linked to your account. Please don't type personal information into product names.</p>
 
   <h3>Your camera</h3>
-  <p>If you choose to scan a barcode, the app uses your camera only to read it. Nothing is recorded or saved, and the camera is never used at any other time.</p>
+  <p>If you choose to scan a barcode or snap a receipt, the app uses your camera only for that, and never at any other time. Barcodes are read straight from the camera and nothing is recorded. A receipt photo is read on your phone by Google's ML Kit text reader, which is built into the app, and the photo is deleted straight after. The photo and its text are never sent to us, to Google or to anyone else. Only the item names and brands you choose to add are saved, to your cupboard.</p>
 
   <h3>What we don't collect</h3>
   <ul>
     <li>Your name, email address, phone number or postal address.</li>
     <li>Your location, contacts or photos.</li>
-    <li>Advertising IDs or analytics. The app has no adverts and no tracking.</li>
-    <li>Payment details. Paid plans aren't on sale yet. When they are, payments will be handled by Google Play or the App Store, and we'll never see your card details.</li>
+    <li>Advertising IDs or analytics. The app has no adverts and no tracking. When you snap a receipt, Google's ML Kit text reader sends Google basic technical information, like your phone's model and how quickly it worked, but never the photo or its text (see the table below).</li>
+    <li>Payment details. Premium is paid for through Google Play, so Google takes the payment and we never see your card details or your Google account. The app asks Google Play, on your phone, whether you have Premium, and that answer stays on your phone.</li>
   </ul>
 
   <h2 id="allergies">3. Allergy information</h2>
@@ -264,6 +265,7 @@ table.data td:first-child { font-weight: 600; width: 34%; }
       <tr><td>Expo (650 Industries, Inc., USA)</td><td>Passes alerts from our servers to your phone. It receives your phone's alert address and the text of each alert, which may include the name of a cupboard item.</td></tr>
       <tr><td>Google (Firebase Cloud Messaging) and, on iPhones, Apple</td><td>Deliver notifications to Android phones and iPhones.</td></tr>
       <tr><td>Open Food Facts (France)</td><td>Free, shared product databases: Open Food Facts, Open Beauty Facts, Open Pet Food Facts and Open Products Facts. When you scan a barcode, the app asks them what the product is, and when you open a food recall that has a barcode but no official photo, it asks for a photo. Only the barcode is sent, nothing about you, though like any website they'll see your IP address.</td></tr>
+      <tr><td>Google (ML Kit)</td><td>Reads receipt photos on your phone. The photo and its text stay on your phone. ML Kit sends Google technical information about how it's working, such as your phone's model, the app version and how quickly it read the receipt, to fix and improve it.</td></tr>
       <tr><td>IONOS</td><td>Hosts this website.</td></tr>
     </tbody>
   </table>
